@@ -6,209 +6,422 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SKPD AMIT KUMAR</title>
 
-<!-- PWA Manifest -->
 <link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#071B3D">
+<meta name="theme-color" content="#071329">
+<meta name="description" content="SKPD AMIT KUMAR - Learn, Explore and Create.">
 
 <style>
 * {
+  margin: 0;
+  padding: 0;
   box-sizing: border-box;
+  scroll-behavior: smooth;
 }
 
 body {
-  margin: 0;
   font-family: Arial, sans-serif;
-  text-align: center;
-  color: #071b63;
-  background: linear-gradient(180deg, #b9e3ff, white);
+  color: white;
+  background: #071329;
+  overflow-x: hidden;
 }
 
-/* Welcome Screen */
-#welcome-screen {
+/* Background Lighting */
+body::before {
+  content: "";
   position: fixed;
-  inset: 0;
-  background: #071B3D;
-  color: white;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  z-index: 9999;
-  animation: fadeIn 1s ease;
+  width: 350px;
+  height: 350px;
+  background: #087bff;
+  filter: blur(150px);
+  opacity: 0.22;
+  top: 100px;
+  left: -150px;
+  z-index: -1;
 }
 
-#welcome-screen h1 {
-  font-size: 32px;
-  letter-spacing: 2px;
-  margin: 10px;
+body::after {
+  content: "";
+  position: fixed;
+  width: 350px;
+  height: 350px;
+  background: #9b35ff;
+  filter: blur(150px);
+  opacity: 0.20;
+  bottom: 0;
+  right: -150px;
+  z-index: -1;
 }
 
-#welcome-screen img {
-  width: 200px;
-  height: 200px;
-  object-fit: contain;
-  margin: 20px;
-}
-
-#welcome-screen h2 {
-  color: #8CCBFF;
-  letter-spacing: 5px;
-}
-
-#welcome-screen p {
-  color: #BBDFFF;
-  letter-spacing: 2px;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-/* Main Website */
-header {
-  padding: 30px 12px;
-}
-
-.logo {
-  width: 150px;
-  height: 150px;
-  object-fit: contain;
-  border-radius: 50%;
-}
-
-h1 {
-  font-size: 38px;
-  margin: 15px 0 5px;
-}
-
-.location {
-  font-size: 21px;
-  font-weight: bold;
-}
-
-.welcome {
-  background: #063477;
-  color: white;
-  padding: 18px;
-  margin: 25px auto;
-  max-width: 750px;
-  border-radius: 40px;
-  font-size: 25px;
-}
-
+/* Navigation */
 nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 18px 7%;
+  background: rgba(7,19,41,0.94);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(0,195,255,0.25);
+}
+
+.brand {
+  font-size: 23px;
+  font-weight: bold;
+  color: #52d8ff;
+  letter-spacing: 1px;
+  text-decoration: none;
+  text-shadow: 0 0 15px #009dff;
+}
+
+.nav-links {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  padding: 15px;
+  gap: 12px;
 }
 
-nav a {
+.nav-links a {
+  color: #dcecff;
   text-decoration: none;
-  color: #071b63;
-  background: white;
-  border: 2px solid #1264d8;
-  padding: 13px 20px;
-  border-radius: 15px;
-  font-weight: bold;
+  padding: 10px 13px;
+  border-radius: 10px;
+  transition: 0.3s;
+  font-size: 14px;
 }
 
-section {
-  background: white;
-  margin: 20px auto;
-  padding: 25px;
+.nav-links a:hover {
+  color: #ffffff;
+  background: #087bff;
+  box-shadow: 0 0 15px #087bff;
+}
+
+/* Hero */
+.hero {
+  min-height: 570px;
+  padding: 110px 20px 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero-content {
   max-width: 850px;
-  width: 90%;
-  border-radius: 20px;
-  box-shadow: 0 3px 12px #9ccaff;
 }
 
-section h2 {
-  color: #0750ad;
+.tag {
+  display: inline-block;
+  padding: 10px 20px;
+  border: 1px solid #20cfff;
+  color: #62dcff;
+  border-radius: 30px;
+  margin-bottom: 25px;
+  background: rgba(0,180,255,0.08);
+  box-shadow: 0 0 18px rgba(0,180,255,0.2);
 }
 
-footer {
-  background: #063477;
+.hero h1 {
+  font-size: clamp(38px, 7vw, 75px);
+  line-height: 1.15;
+  margin-bottom: 20px;
+  text-shadow: 0 0 25px rgba(0,153,255,0.5);
+}
+
+.hero h1 span {
+  color: #54d9ff;
+}
+
+.hero p {
+  color: #b6c9e5;
+  font-size: 18px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.main-btn {
+  display: inline-block;
+  padding: 15px 28px;
+  background: linear-gradient(90deg,#087bff,#8b42ff);
   color: white;
-  padding: 20px;
-  margin-top: 30px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  box-shadow: 0 0 22px rgba(50,120,255,0.5);
+  transition: 0.3s;
+}
+
+.main-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 30px #278bff;
+}
+
+/* Sections */
+section {
+  max-width: 1100px;
+  width: 90%;
+  margin: 45px auto;
+  padding: 45px 30px;
+  background: rgba(17,35,67,0.75);
+  border: 1px solid rgba(91,180,255,0.2);
+  border-radius: 22px;
+  box-shadow: 0 0 25px rgba(0,110,255,0.08);
+}
+
+.section-title {
+  text-align: center;
+  font-size: 32px;
+  color: #5bdcff;
+  margin-bottom: 28px;
+  text-shadow: 0 0 15px rgba(0,190,255,0.35);
+}
+
+section p {
+  color: #c2d2e9;
+  line-height: 1.9;
+  font-size: 16px;
+  text-align: center;
+}
+
+/* Cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+  gap: 20px;
+}
+
+.card {
+  padding: 28px 18px;
+  background: #10264a;
+  border: 1px solid #24558c;
+  border-radius: 18px;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  border-color: #39d6ff;
+  box-shadow: 0 0 22px rgba(0,170,255,0.3);
+}
+
+.card .icon {
+  font-size: 38px;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  color: #65dfff;
+  margin-bottom: 12px;
+}
+
+.card p {
+  font-size: 14px;
+}
+
+/* Links */
+.card-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+/* Footer */
+footer {
+  margin-top: 60px;
+  padding: 35px 15px;
+  text-align: center;
+  background: #040c1b;
+  border-top: 1px solid #164b78;
+}
+
+footer h2 {
+  color: #55d8ff;
+  margin-bottom: 10px;
+}
+
+footer p {
+  color: #9eb5d4;
+  line-height: 1.8;
+}
+
+/* Mobile */
+@media(max-width:700px) {
+  nav {
+    justify-content: center;
+    gap: 15px;
+    padding: 15px 8px;
+  }
+
+  .nav-links {
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .nav-links a {
+    padding: 9px;
+    font-size: 12px;
+  }
+
+  .hero {
+    min-height: 480px;
+    padding: 75px 15px;
+  }
+
+  .hero p {
+    font-size: 15px;
+  }
+
+  section {
+    padding: 30px 18px;
+  }
+
+  .section-title {
+    font-size: 26px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<!-- Welcome Screen -->
-<div id="welcome-screen">
-  <h1>SKPD AMIT KUMAR</h1>
-  <img src="./SKPD%20Education%20Badge%20Logo.png" alt="SKPD Logo">
-  <h2>WELCOME</h2>
-  <p>LEARN • EXPLORE • CREATE</p>
-</div>
-
-<!-- Main Website -->
-<header>
-  <img class="logo" src="./SKPD%20Education%20Badge%20Logo.png" alt="SKPD Logo">
-  <h1>SKPD AMIT KUMAR</h1>
-
-  <div class="location">
-    📍 Bikapur, Ayodhya<br>
-    Uttar Pradesh
-  </div>
-
-  <div class="welcome">
-    Welcome to my website!
-  </div>
-</header>
-
+<!-- Navigation -->
 <nav>
-  <a href="#home">Home</a>
-  <a href="#about">About Me</a>
-  <a href="education.html">Education</a>
-  <a href="#skills">Skills</a>
-  <a href="#projects">Projects</a>
-  <a href="#contact">Contact</a>
+  <a class="brand" href="#home">SKPD AMIT</a>
+
+  <div class="nav-links">
+    <a href="#home">🏠 Home</a>
+    <a href="#about">👤 About</a>
+    <a href="education.html">🎓 Education</a>
+    <a href="#skills">💻 Skills</a>
+    <a href="#projects">🚀 Projects</a>
+    <a href="#contact">✉️ Contact</a>
+  </div>
 </nav>
 
-<section id="home">
-  <h2>Welcome</h2>
-  <p>Welcome to SKPD AMIT KUMAR official website.</p>
-</section>
+<!-- Home -->
+<div class="hero" id="home">
+  <div class="hero-content">
+    <div class="tag">WELCOME TO MY DIGITAL WORLD</div>
 
+    <h1>SKPD <span>AMIT KUMAR</span></h1>
+
+    <p>
+      Student • Technology Learner • Future Developer<br>
+      📍 Bikapur, Ayodhya, Uttar Pradesh
+    </p>
+
+    <a href="education.html" class="main-btn">
+      Explore My Education →
+    </a>
+  </div>
+</div>
+
+<!-- About -->
 <section id="about">
-  <h2>About Me</h2>
-  <p>I am a student and technology learner.</p>
-  <p>I love Physics, Maths, Coding and Technology.</p>
+  <h2 class="section-title">👤 ABOUT ME</h2>
+
+  <p>
+    Hello! Welcome to my official website.
+    I am a student and technology learner.
+    I love Physics, Mathematics, Coding,
+    Artificial Intelligence and Technology.
+    My goal is to learn new things and create
+    something useful for the future.
+  </p>
 </section>
 
+<!-- Skills -->
 <section id="skills">
-  <h2>My Skills</h2>
-  <p>Learning Python, HTML, Web Development and Technology.</p>
+  <h2 class="section-title">💻 MY SKILLS</h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="icon">🐍</div>
+      <h3>Python</h3>
+      <p>Programming and coding learning.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🌐</div>
+      <h3>HTML</h3>
+      <p>Website development and design.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🎨</div>
+      <h3>Web Design</h3>
+      <p>Creative and modern web layouts.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🤖</div>
+      <h3>Artificial Intelligence</h3>
+      <p>Learning about future technology.</p>
+    </div>
+
+  </div>
 </section>
 
+<!-- Projects -->
 <section id="projects">
-  <h2>My Projects</h2>
-  <p>My website and future technology projects.</p>
+  <h2 class="section-title">🚀 MY PROJECTS</h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="icon">🌍</div>
+      <h3>My Website</h3>
+      <p>My personal website project.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">📱</div>
+      <h3>App Development</h3>
+      <p>Learning to build applications.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🧠</div>
+      <h3>AI Projects</h3>
+      <p>Exploring Artificial Intelligence.</p>
+    </div>
+
+  </div>
 </section>
 
+<!-- Contact -->
 <section id="contact">
-  <h2>Contact</h2>
-  <p>Welcome to my website!</p>
+  <h2 class="section-title">✉️ CONTACT</h2>
+
+  <p>
+    Thank you for visiting my website!<br>
+    Welcome to my learning and technology journey.
+  </p>
 </section>
 
+<!-- Footer -->
 <footer>
-  © 2026 SKPD AMIT KUMAR
-  <br>Bikapur, Ayodhya
+  <h2>SKPD AMIT KUMAR</h2>
+  <p>
+    LEARN • EXPLORE • CREATE<br>
+    Bikapur, Ayodhya, Uttar Pradesh
+  </p>
+  <p>© 2026 SKPD AMIT KUMAR</p>
 </footer>
 
+<!-- Service Worker Registration -->
 <script>
-window.addEventListener("load", function() {
-  setTimeout(function() {
-    document.getElementById("welcome-screen").style.display = "none";
-  }, 4000);
-});
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function() {
+    navigator.serviceWorker.register("./sw.js")
+      .catch(function(error) {
+        console.log("Service Worker registration failed:", error);
+      });
+  });
+}
 </script>
 
 </body>
