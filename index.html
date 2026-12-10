@@ -10,6 +10,7 @@
 * {
   box-sizing: border-box;
 }
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
@@ -17,23 +18,71 @@ body {
   color: #071b63;
   background: linear-gradient(180deg, #b9e3ff, white);
 }
+
+/* Welcome Screen */
+#welcome-screen {
+  position: fixed;
+  inset: 0;
+  background: #071B3D;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: fadeIn 1s ease;
+}
+
+#welcome-screen h1 {
+  font-size: 32px;
+  letter-spacing: 2px;
+  margin: 10px;
+}
+
+#welcome-screen img {
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+  margin: 20px;
+}
+
+#welcome-screen h2 {
+  color: #8CCBFF;
+  letter-spacing: 5px;
+}
+
+#welcome-screen p {
+  color: #BBDFFF;
+  letter-spacing: 2px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Main Website */
 header {
   padding: 30px 12px;
 }
+
 .logo {
   width: 150px;
   height: 150px;
   object-fit: contain;
   border-radius: 50%;
 }
+
 h1 {
   font-size: 38px;
   margin: 15px 0 5px;
 }
+
 .location {
   font-size: 21px;
   font-weight: bold;
 }
+
 .welcome {
   background: #063477;
   color: white;
@@ -43,6 +92,7 @@ h1 {
   border-radius: 40px;
   font-size: 25px;
 }
+
 nav {
   display: flex;
   flex-wrap: wrap;
@@ -50,6 +100,7 @@ nav {
   gap: 10px;
   padding: 15px;
 }
+
 nav a {
   text-decoration: none;
   color: #071b63;
@@ -59,6 +110,7 @@ nav a {
   border-radius: 15px;
   font-weight: bold;
 }
+
 section {
   background: white;
   margin: 20px auto;
@@ -68,9 +120,11 @@ section {
   border-radius: 20px;
   box-shadow: 0 3px 12px #9ccaff;
 }
+
 section h2 {
   color: #0750ad;
 }
+
 footer {
   background: #063477;
   color: white;
@@ -82,19 +136,32 @@ footer {
 
 <body>
 
+<!-- Welcome Screen -->
+<div id="welcome-screen">
+  <h1>SKPD AMIT KUMAR</h1>
+
+  <img src="./SKPD%20Education%20Badge%20Logo.png"
+       alt="SKPD Logo">
+
+  <h2>WELCOME</h2>
+  <p>LEARN • EXPLORE • CREATE</p>
+</div>
+
+<!-- Main Website -->
 <header>
   <img class="logo"
   src="./SKPD%20Education%20Badge%20Logo.png"
   alt="SKPD Logo">
 
   <h1>SKPD AMIT KUMAR</h1>
+
   <div class="location">
     📍 Bikapur, Ayodhya<br>
     Uttar Pradesh
   </div>
 
   <div class="welcome">
-    Welcome to my website! 👋
+    Welcome to my website!
   </div>
 </header>
 
@@ -118,11 +185,6 @@ footer {
   <p>I love Physics, Maths, Coding and Technology.</p>
 </section>
 
-<section id="education">
-  <h2>Education</h2>
-  <p>Learning and growing every day.</p>
-</section>
-
 <section id="skills">
   <h2>My Skills</h2>
   <p>Learning Python, HTML, Web Development and Technology.</p>
@@ -142,6 +204,14 @@ footer {
   © 2026 SKPD AMIT KUMAR
   <br>Bikapur, Ayodhya
 </footer>
+
+<script>
+window.addEventListener("load", function() {
+  setTimeout(function() {
+    document.getElementById("welcome-screen").style.display = "none";
+  }, 4000);
+});
+</script>
 
 </body>
 </html>
