@@ -3,211 +3,722 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SKPD AMIT KUMAR</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SKPD AMIT KUMAR | Digital Universe</title>
+
+<meta name="theme-color" content="#070b19">
+<meta name="description" content="SKPD AMIT KUMAR - Learn, Create and Explore">
 <link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#071329">
-<meta name="description" content="SKPD AMIT KUMAR - Learn, Explore and Create">
 
 <style>
+/* =====================================
+   SKPD AMIT KUMAR - DIGITAL UNIVERSE
+===================================== */
+
+:root {
+  --bg: #070b19;
+  --panel: #10182e;
+  --panel2: #151f3b;
+  --blue: #35c8ff;
+  --purple: #9b65ff;
+  --text: #ffffff;
+  --muted: #aab8d2;
+  --border: rgba(75,160,255,.25);
+  --glow: 0 0 22px rgba(35,145,255,.25);
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  scroll-behavior: smooth;
 }
+
 body {
-  font-family: Arial, sans-serif;
-  color: white;
-  background: #050b18;
   min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
   overflow-x: hidden;
 }
-body::before {
+
+body::before,
+body::after {
   content: "";
   position: fixed;
   width: 350px;
   height: 350px;
-  background: #087bff;
-  filter: blur(150px);
-  opacity: .25;
-  top: 100px;
-  left: -150px;
+  border-radius: 50%;
+  filter: blur(130px);
+  pointer-events: none;
   z-index: -1;
 }
-header {
-  padding: 18px 5%;
+
+body::before {
+  background: #075dff;
+  top: 100px;
+  left: -180px;
+  opacity: .35;
+}
+
+body::after {
+  background: #7b22ff;
+  bottom: -100px;
+  right: -150px;
+  opacity: .28;
+}
+
+button, input {
+  font: inherit;
+}
+
+/* =====================================
+   HEADER
+===================================== */
+
+.header {
+  width: 100%;
+  min-height: 75px;
+  padding: 15px 5%;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 15px;
-  flex-wrap: wrap;
-  background: rgba(5,13,32,.95);
-  border-bottom: 1px solid #168cff;
+  background: rgba(7,11,25,.94);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(18px);
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: 100;
 }
-.logo {
-  color: #55ddff;
-  font-size: 23px;
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.brand-symbol {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  color: white;
+  font-size: 20px;
   font-weight: bold;
-  text-decoration: none;
-  text-shadow: 0 0 15px #087bff;
+  background: linear-gradient(135deg,#087bff,#873bff);
+  box-shadow: 0 0 18px rgba(0,140,255,.5);
 }
-.header-label {
-  color: #a9bfdc;
-  font-size: 13px;
+
+.brand-name {
+  color: var(--blue);
+  font-size: 19px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-shadow: 0 0 12px #087bff;
 }
-.hero {
-  text-align: center;
-  padding: 55px 15px 35px;
+
+.brand-subtitle {
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 4px;
+  letter-spacing: 2px;
 }
-.hero .welcome {
-  color: #55ddff;
-  border: 1px solid #168cff;
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.status {
+  color: #67e7bd;
+  font-size: 12px;
+  padding: 9px 13px;
+  border: 1px solid rgba(60,220,170,.3);
+  background: rgba(30,180,130,.08);
   border-radius: 30px;
-  padding: 10px 17px;
-  display: inline-block;
-  margin-bottom: 22px;
-  background: #10264a;
 }
+
+/* =====================================
+   MAIN LAYOUT
+===================================== */
+
+.layout {
+  width: 94%;
+  max-width: 1400px;
+  margin: 25px auto;
+  display: grid;
+  grid-template-columns: 230px minmax(0,1fr);
+  gap: 23px;
+}
+
+/* =====================================
+   SIDEBAR
+===================================== */
+
+.sidebar {
+  background: rgba(13,22,44,.9);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 18px 12px;
+  height: fit-content;
+  position: sticky;
+  top: 95px;
+}
+
+.side-heading {
+  color: #758bab;
+  font-size: 10px;
+  letter-spacing: 2px;
+  padding: 12px;
+  margin-top: 5px;
+}
+
+.side-link {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 12px;
+  margin: 4px 0;
+  color: #c4d4ed;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: left;
+  transition: .25s;
+}
+
+.side-link:hover,
+.side-link.active {
+  color: white;
+  background: linear-gradient(100deg,rgba(0,123,255,.25),rgba(135,50,255,.18));
+  border-color: rgba(70,170,255,.35);
+  box-shadow: var(--glow);
+}
+
+.side-icon {
+  font-size: 19px;
+  width: 25px;
+  text-align: center;
+}
+
+/* =====================================
+   CONTENT
+===================================== */
+
+.content {
+  min-width: 0;
+}
+
+.hero {
+  min-height: 270px;
+  padding: 38px;
+  border: 1px solid var(--border);
+  border-radius: 23px;
+  background:
+    radial-gradient(circle at 90% 20%,rgba(130,50,255,.28),transparent 35%),
+    radial-gradient(circle at 10% 100%,rgba(0,130,255,.2),transparent 40%),
+    linear-gradient(135deg,#111d3b,#101329);
+  box-shadow: var(--glow);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  overflow: hidden;
+}
+
+.hero-text {
+  max-width: 620px;
+}
+
+.hero-label {
+  display: inline-block;
+  padding: 9px 15px;
+  border: 1px solid rgba(65,190,255,.4);
+  border-radius: 30px;
+  color: var(--blue);
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 22px;
+  background: rgba(0,130,255,.1);
+}
+
 .hero h1 {
-  font-size: clamp(32px,6vw,58px);
+  font-size: clamp(30px,5vw,55px);
+  line-height: 1.15;
   margin-bottom: 15px;
 }
+
 .hero h1 span {
-  color: #55ddff;
+  color: var(--blue);
+  text-shadow: 0 0 20px #087bff;
 }
+
 .hero p {
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.hero-art {
+  min-width: 150px;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 85px;
+  background: radial-gradient(circle,#214d91,#121a36 70%);
+  border: 1px solid rgba(70,180,255,.4);
+  box-shadow: 0 0 45px rgba(0,120,255,.25);
+}
+
+/* =====================================
+   SEARCH
+===================================== */
+
+.search-wrap {
+  margin: 23px 0;
+  position: relative;
+}
+
+.search-box {
+  width: 100%;
+  padding: 16px 20px;
+  border: 1px solid #294a79;
+  border-radius: 14px;
+  background: #101a31;
+  color: white;
+  outline: none;
+  font-size: 14px;
+  transition: .3s;
+}
+
+.search-box:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 17px rgba(0,140,255,.25);
+}
+
+.search-box::placeholder {
+  color: #8094b3;
+}
+
+/* =====================================
+   SECTION HEADINGS
+===================================== */
+
+.section {
+  margin: 30px 0;
+}
+
+.section-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.section-title {
+  font-size: 21px;
+  color: #eaf5ff;
+}
+
+.section-title span {
+  color: var(--blue);
+}
+
+.section-note {
+  color: #8295b4;
+  font-size: 11px;
+}
+
+/* =====================================
+   APP ICON GRID
+===================================== */
+
+.app-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 15px;
+}
+
+.app-card {
+  min-height: 155px;
+  padding: 20px 12px;
+  background: linear-gradient(145deg,#152342,#10172b);
+  border: 1px solid #263e67;
+  border-radius: 18px;
+  color: white;
+  text-decoration: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 13px;
+  text-align: center;
+  transition: .3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.app-card::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  top: 0;
+  left: -100%;
+  background: linear-gradient(90deg,transparent,var(--blue),transparent);
+  transition: .5s;
+}
+
+.app-card:hover::before {
+  left: 100%;
+}
+
+.app-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--blue);
+  box-shadow: 0 0 20px rgba(0,130,255,.3);
+  background: linear-gradient(145deg,#1a315b,#151b37);
+}
+
+.app-icon {
+  width: 65px;
+  height: 65px;
+  border-radius: 19px;
+  display: grid;
+  place-items: center;
+  font-size: 31px;
+  background: linear-gradient(145deg,#164d83,#25316b);
+  border: 1px solid rgba(100,190,255,.25);
+  box-shadow: 0 0 15px rgba(0,120,255,.2);
+}
+
+.app-card h3 {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.app-card small {
+  color: #8197b8;
+  font-size: 10px;
+}
+
+.icon-purple {
+  background: linear-gradient(145deg,#6237a8,#30215e);
+}
+
+.icon-cyan {
+  background: linear-gradient(145deg,#087e9d,#164a75);
+}
+
+.icon-pink {
+  background: linear-gradient(145deg,#923e88,#45205e);
+}
+
+.icon-green {
+  background: linear-gradient(145deg,#167c70,#174e60);
+}
+
+.icon-orange {
+  background: linear-gradient(145deg,#a45b26,#60351e);
+}
+
+/* =====================================
+   FEATURE PANEL
+===================================== */
+
+.feature-panel {
+  margin-top: 30px;
+  padding: 25px;
+  background: linear-gradient(120deg,#142a4b,#1a1940);
+  border: 1px solid rgba(100,130,255,.35);
+  border-radius: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.feature-panel h2 {
+  color: var(--blue);
+  margin-bottom: 9px;
+  font-size: 20px;
+}
+
+.feature-panel p {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 13px;
+}
+
+.feature-symbol {
+  font-size: 45px;
+}
+
+/* =====================================
+   INTERNAL PAGE
+===================================== */
+
+.page-view {
+  display: none;
+  animation: appear .35s ease;
+}
+
+.page-view.active {
+  display: block;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-banner {
+  padding: 35px;
+  border-radius: 20px;
+  background: linear-gradient(120deg,#122d55,#27194c);
+  border: 1px solid #315b9b;
+  margin-bottom: 25px;
+}
+
+.page-banner h1 {
+  color: var(--blue);
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.page-banner p {
   color: #b9cce8;
   line-height: 1.8;
 }
-.search {
-  width: min(500px,90%);
-  margin: 25px auto 0;
-}
-.search input {
-  width: 100%;
-  padding: 15px 18px;
-  border: 1px solid #278cff;
-  border-radius: 13px;
-  outline: none;
-  color: white;
-  background: #101e38;
-  font-size: 15px;
-}
-.search input:focus {
-  box-shadow: 0 0 15px #087bff;
-}
-main {
-  width: 92%;
-  max-width: 1100px;
-  margin: auto;
-}
-.section-heading {
-  margin: 25px 0 20px;
-  color: #58ddff;
-  font-size: 23px;
-}
-.app-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(125px,1fr));
-  gap: 17px;
-}
-.app {
-  text-decoration: none;
-  color: white;
-  background: linear-gradient(145deg,#142b50,#10182e);
-  border: 1px solid #244f80;
-  border-radius: 19px;
-  min-height: 145px;
-  padding: 20px 10px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 13px;
-  transition: .25s;
-}
-.app:hover {
-  transform: translateY(-6px);
-  border-color: #55ddff;
-  box-shadow: 0 0 18px #087bff;
-}
-.app-icon {
-  width: 62px;
-  height: 62px;
-  border-radius: 18px;
-  display: grid;
-  place-items: center;
-  font-size: 32px;
-  background: #173c70;
-  box-shadow: 0 0 15px rgba(0,140,255,.25);
-}
-.app h3 {
-  font-size: 14px;
-  text-align: center;
-}
-.youtube .app-icon { background: #a91d2b; }
-.pw .app-icon { background: #4c2b9a; }
-.instagram .app-icon { background: #9a286d; }
-.education .app-icon { background: #176c83; }
-.subject .app-icon { background: #174d78; }
-.info {
-  margin: 35px 0;
+
+.page-content {
+  background: rgba(16,26,49,.9);
+  border: 1px solid var(--border);
   padding: 25px;
-  text-align: center;
-  background: #101e38;
-  border: 1px solid #245b91;
   border-radius: 18px;
+  margin-bottom: 20px;
 }
-.info h2 {
-  color: #55ddff;
-  margin-bottom: 12px;
+
+.page-content h2 {
+  color: var(--blue);
+  margin-bottom: 15px;
 }
-.info p {
-  color: #bdcce2;
-  line-height: 1.8;
-}
-footer {
-  margin-top: 45px;
-  padding: 30px 15px;
-  text-align: center;
-  background: #030918;
-  border-top: 1px solid #1679c5;
-  color: #a9bfdc;
+
+.page-content p {
+  color: var(--muted);
   line-height: 1.9;
 }
-footer h2 {
-  color: #55ddff;
+
+.page-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+  gap: 13px;
+  margin-top: 20px;
+}
+
+.page-item {
+  background: #162440;
+  border: 1px solid #294a79;
+  border-radius: 13px;
+  padding: 18px;
+  color: white;
+  text-align: center;
+}
+
+.page-item span {
+  display: block;
+  font-size: 27px;
   margin-bottom: 10px;
 }
-.no-result {
-  display: none;
-  color: #a9bfdc;
-  text-align: center;
-  padding: 20px;
+
+.back-btn {
+  display: inline-block;
+  padding: 12px 20px;
+  border: 1px solid var(--blue);
+  background: linear-gradient(100deg,#087bff,#793bdb);
+  color: white;
+  border-radius: 11px;
+  cursor: pointer;
+  margin-bottom: 20px;
+  font-weight: bold;
 }
-@media(max-width:500px) {
-  header {
-    justify-content: center;
-    text-align: center;
+
+.back-btn:hover {
+  box-shadow: 0 0 18px #087bff;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.footer {
+  width: 100%;
+  margin-top: 45px;
+  padding: 30px 15px;
+  background: #030713;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.footer h2 {
+  color: var(--blue);
+  margin-bottom: 12px;
+  letter-spacing: 2px;
+}
+
+.footer p {
+  color: #8295b4;
+  line-height: 1.9;
+  font-size: 12px;
+}
+
+/* =====================================
+   EMPTY SEARCH
+===================================== */
+
+.empty-message {
+  display: none;
+  text-align: center;
+  color: var(--muted);
+  padding: 30px;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media(max-width:950px) {
+  .layout {
+    grid-template-columns: 190px minmax(0,1fr);
   }
+
+  .app-grid {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+
+  .hero-art {
+    width: 140px;
+    height: 140px;
+    font-size: 60px;
+  }
+}
+
+@media(max-width:650px) {
+  .header {
+    padding: 13px 4%;
+  }
+
+  .brand-name {
+    font-size: 16px;
+  }
+
+  .status {
+    font-size: 10px;
+  }
+
+  .layout {
+    display: block;
+    width: 93%;
+    margin: 15px auto;
+  }
+
+  .sidebar {
+    position: static;
+    display: flex;
+    overflow-x: auto;
+    gap: 5px;
+    padding: 9px;
+    margin-bottom: 18px;
+    white-space: nowrap;
+  }
+
+  .side-heading {
+    display: none;
+  }
+
+  .side-link {
+    width: auto;
+    flex-shrink: 0;
+    padding: 10px 13px;
+    font-size: 12px;
+  }
+
+  .hero {
+    padding: 28px 20px;
+    min-height: 230px;
+  }
+
+  .hero-art {
+    display: none;
+  }
+
+  .hero h1 {
+    font-size: 33px;
+  }
+
   .app-grid {
     grid-template-columns: repeat(3,minmax(0,1fr));
     gap: 10px;
   }
-  .app {
-    min-height: 120px;
-    padding: 13px 5px;
+
+  .app-card {
+    min-height: 125px;
+    padding: 12px 5px;
+    gap: 9px;
   }
+
   .app-icon {
-    width: 52px;
-    height: 52px;
-    font-size: 27px;
+    width: 51px;
+    height: 51px;
+    font-size: 25px;
+    border-radius: 15px;
   }
-  .app h3 {
-    font-size: 12px;
+
+  .app-card h3 {
+    font-size: 11px;
+  }
+
+  .app-card small {
+    font-size: 9px;
+  }
+
+  .section-title {
+    font-size: 18px;
+  }
+
+  .feature-panel {
+    padding: 18px;
+  }
+
+  .page-banner {
+    padding: 25px 18px;
+  }
+
+  .page-banner h1 {
+    font-size: 25px;
+  }
+}
+
+@media(max-width:360px) {
+  .app-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
   }
 }
 </style>
@@ -215,151 +726,801 @@ footer h2 {
 
 <body>
 
-<header>
-  <a href="index.html" class="logo">SKPD AMIT</a>
-  <div class="header-label">✨ LEARN • EXPLORE • CREATE</div>
+<!-- =====================================
+     HEADER
+===================================== -->
+
+<header class="header">
+
+  <div class="brand" onclick="showPage('home')">
+    <div class="brand-symbol">S</div>
+    <div>
+      <div class="brand-name">SKPD AMIT KUMAR</div>
+      <div class="brand-subtitle">DIGITAL UNIVERSE</div>
+    </div>
+  </div>
+
+  <div class="header-right">
+    <div class="status">● SYSTEM ONLINE</div>
+  </div>
+
 </header>
 
-<div class="hero">
-  <div class="welcome">WELCOME TO MY DIGITAL WORLD</div>
-  <h1>SKPD <span>AMIT KUMAR</span></h1>
-  <p>My Personal Learning & Technology Hub<br>
-  📍 Bikapur, Ayodhya, Uttar Pradesh</p>
+<!-- =====================================
+     MAIN LAYOUT
+===================================== -->
 
-  <div class="search">
-    <input type="search" id="appSearch" placeholder="🔍 Search your options...">
+<div class="layout">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+  <div class="side-heading">MAIN MENU</div>
+
+  <button class="side-link active" onclick="showPage('home',this)">
+    <span class="side-icon">⌂</span> Home
+  </button>
+
+  <button class="side-link" onclick="showPage('discover',this)">
+    <span class="side-icon">✧</span> Discover
+  </button>
+
+  <button class="side-link" onclick="showPage('study',this)">
+    <span class="side-icon">▣</span> Study Zone
+  </button>
+
+  <div class="side-heading">MY SPACE</div>
+
+  <button class="side-link" onclick="showPage('notes',this)">
+    <span class="side-icon">▤</span> Notes
+  </button>
+
+  <button class="side-link" onclick="showPage('practice',this)">
+    <span class="side-icon">✎</span> Practice
+  </button>
+
+  <button class="side-link" onclick="showPage('library',this)">
+    <span class="side-icon">▥</span> Library
+  </button>
+
+  <div class="side-heading">EXPLORE</div>
+
+  <button class="side-link" onclick="showPage('coding',this)">
+    <span class="side-icon">⌘</span> Coding
+  </button>
+
+  <button class="side-link" onclick="showPage('projects',this)">
+    <span class="side-icon">◇</span> Projects
+  </button>
+
+  <button class="side-link" onclick="showPage('profile',this)">
+    <span class="side-icon">◎</span> Profile
+  </button>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+
+<main class="content">
+
+<!-- =====================================
+     HOME PAGE
+===================================== -->
+
+<div class="page-view active" id="home">
+
+  <section class="hero">
+
+    <div class="hero-text">
+
+      <div class="hero-label">✦ WELCOME TO YOUR DIGITAL SPACE</div>
+
+      <h1>Explore Your <span>Universe.</span></h1>
+
+      <p>
+        SKPD AMIT KUMAR<br>
+        A place to learn, discover, create and grow.<br>
+        📍 Bikapur, Ayodhya, Uttar Pradesh
+      </p>
+
+    </div>
+
+    <div class="hero-art">✧</div>
+
+  </section>
+
+  <div class="search-wrap">
+    <input
+      class="search-box"
+      id="appSearch"
+      type="search"
+      placeholder="⌕ Search your digital space..."
+      autocomplete="off"
+    >
   </div>
+
+  <!-- DIGITAL APPS -->
+
+  <section class="section">
+
+    <div class="section-top">
+      <h2 class="section-title">✦ <span>Digital</span> Space</h2>
+      <div class="section-note">YOUR PERSONAL WORLD</div>
+    </div>
+
+    <div class="app-grid">
+
+      <button class="app-card" data-search="study zone learning education courses" onclick="showPage('study')">
+        <div class="app-icon icon-purple">◈</div>
+        <h3>Study Zone</h3>
+        <small>Learn & Grow</small>
+      </button>
+
+      <button class="app-card" data-search="notes notebook writing" onclick="showPage('notes')">
+        <div class="app-icon icon-cyan">▤</div>
+        <h3>My Notes</h3>
+        <small>Save Ideas</small>
+      </button>
+
+      <button class="app-card" data-search="practice test questions quiz" onclick="showPage('practice')">
+        <div class="app-icon icon-pink">✎</div>
+        <h3>Practice</h3>
+        <small>Test Yourself</small>
+      </button>
+
+      <button class="app-card" data-search="library books materials" onclick="showPage('library')">
+        <div class="app-icon icon-green">▥</div>
+        <h3>Library</h3>
+        <small>Knowledge Hub</small>
+      </button>
+
+      <button class="app-card" data-search="science physics chemistry laboratory" onclick="showPage('science')">
+        <div class="app-icon">⚛</div>
+        <h3>Science Lab</h3>
+        <small>Explore Science</small>
+      </button>
+
+      <button class="app-card" data-search="maths mathematics calculations" onclick="showPage('maths')">
+        <div class="app-icon icon-purple">∑</div>
+        <h3>Maths Zone</h3>
+        <small>Think & Solve</small>
+      </button>
+
+      <button class="app-card" data-search="coding programming computer" onclick="showPage('coding')">
+        <div class="app-icon icon-cyan">⌘</div>
+        <h3>Code Studio</h3>
+        <small>Create Things</small>
+      </button>
+
+      <button class="app-card" data-search="projects creations work" onclick="showPage('projects')">
+        <div class="app-icon icon-orange">◇</div>
+        <h3>Projects</h3>
+        <small>My Creations</small>
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- SUBJECTS -->
+
+  <section class="section">
+
+    <div class="section-top">
+      <h2 class="section-title">✦ Learning <span>World</span></h2>
+      <div class="section-note">SUBJECT COLLECTION</div>
+    </div>
+
+    <div class="app-grid">
+
+      <button class="app-card" data-search="physics subject" onclick="showPage('physics')">
+        <div class="app-icon">⚛</div>
+        <h3>Physics</h3>
+        <small>Understand Nature</small>
+      </button>
+
+      <button class="app-card" data-search="chemistry subject" onclick="showPage('chemistry')">
+        <div class="app-icon icon-green">🧪</div>
+        <h3>Chemistry</h3>
+        <small>Explore Matter</small>
+      </button>
+
+      <button class="app-card" data-search="mathematics maths subject" onclick="showPage('maths')">
+        <div class="app-icon icon-purple">π</div>
+        <h3>Mathematics</h3>
+        <small>Power of Logic</small>
+      </button>
+
+      <button class="app-card" data-search="hindi language subject" onclick="showPage('hindi')">
+        <div class="app-icon icon-orange">अ</div>
+        <h3>Hindi</h3>
+        <small>Language & Literature</small>
+      </button>
+
+      <button class="app-card" data-search="english language subject" onclick="showPage('english')">
+        <div class="app-icon icon-cyan">A</div>
+        <h3>English</h3>
+        <small>Language Skills</small>
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- PERSONAL SPACE -->
+
+  <section class="section">
+
+    <div class="section-top">
+      <h2 class="section-title">✦ Personal <span>Space</span></h2>
+      <div class="section-note">MY DIGITAL IDENTITY</div>
+    </div>
+
+    <div class="app-grid">
+
+      <button class="app-card" data-search="about me profile" onclick="showPage('profile')">
+        <div class="app-icon icon-purple">◎</div>
+        <h3>About Me</h3>
+        <small>My Introduction</small>
+      </button>
+
+      <button class="app-card" data-search="gallery photos images" onclick="showPage('gallery')">
+        <div class="app-icon icon-pink">▧</div>
+        <h3>Gallery</h3>
+        <small>My Collection</small>
+      </button>
+
+      <button class="app-card" data-search="discover explore" onclick="showPage('discover')">
+        <div class="app-icon icon-green">✧</div>
+        <h3>Discover</h3>
+        <small>Explore More</small>
+      </button>
+
+      <button class="app-card" data-search="contact message" onclick="showPage('contact')">
+        <div class="app-icon icon-orange">✉</div>
+        <h3>Contact</h3>
+        <small>Get In Touch</small>
+      </button>
+
+    </div>
+
+  </section>
+
+  <div class="feature-panel">
+    <div>
+      <h2>Think. Learn. Create.</h2>
+      <p>Your journey begins here. Explore new ideas and build your future.</p>
+    </div>
+    <div class="feature-symbol">✦</div>
+  </div>
+
 </div>
 
-<main>
+<!-- =====================================
+     DISCOVER PAGE
+===================================== -->
 
-  <h2 class="section-heading">🌐 My Applications</h2>
-  <div class="app-grid" id="appGrid">
+<div class="page-view" id="discover">
 
-    <a class="app youtube" href="https://www.youtube.com/" target="_blank" rel="noopener">
-      <div class="app-icon">▶️</div>
-      <h3>YouTube</h3>
-    </a>
+  <button class="back-btn" onclick="showPage('home')">← Back Home</button>
 
-    <a class="app pw" href="https://www.pw.live/" target="_blank" rel="noopener">
-      <div class="app-icon">📚</div>
-      <h3>Physics Wallah</h3>
-    </a>
-
-    <a class="app instagram" href="https://www.instagram.com/" target="_blank" rel="noopener">
-      <div class="app-icon">📸</div>
-      <h3>Instagram</h3>
-    </a>
-
+  <div class="page-banner">
+    <h1>Discover</h1>
+    <p>Explore different areas of your digital universe.</p>
   </div>
 
-  <h2 class="section-heading">🎓 Education & Learning</h2>
-  <div class="app-grid">
+  <div class="page-content">
+    <h2>Explore Your Interests</h2>
+    <p>Choose an area and start exploring.</p>
 
-    <a class="app education" href="education.html">
-      <div class="app-icon">🎓</div>
-      <h3>Education</h3>
-    </a>
-
-    <a class="app subject" href="physics.html">
-      <div class="app-icon">⚛️</div>
-      <h3>Physics</h3>
-    </a>
-
-    <a class="app subject" href="chemistry.html">
-      <div class="app-icon">🧪</div>
-      <h3>Chemistry</h3>
-    </a>
-
-    <a class="app subject" href="maths.html">
-      <div class="app-icon">📐</div>
-      <h3>Mathematics</h3>
-    </a>
-
-    <a class="app subject" href="hindi.html">
-      <div class="app-icon">अ</div>
-      <h3>Hindi</h3>
-    </a>
-
-    <a class="app subject" href="english.html">
-      <div class="app-icon">🔤</div>
-      <h3>English</h3>
-    </a>
-
+    <div class="page-list">
+      <div class="page-item"><span>⚛</span>Science</div>
+      <div class="page-item"><span>∑</span>Mathematics</div>
+      <div class="page-item"><span>⌘</span>Technology</div>
+      <div class="page-item"><span>◇</span>Creative Ideas</div>
+    </div>
   </div>
 
-  <h2 class="section-heading">🚀 My World</h2>
-  <div class="app-grid">
+</div>
 
-    <a class="app" href="about.html">
-      <div class="app-icon">👤</div>
-      <h3>About Me</h3>
-    </a>
+<!-- =====================================
+     STUDY ZONE
+===================================== -->
 
-    <a class="app" href="skills.html">
-      <div class="app-icon">💻</div>
-      <h3>Skills</h3>
-    </a>
+<div class="page-view" id="study">
 
-    <a class="app" href="projects.html">
-      <div class="app-icon">🚀</div>
-      <h3>Projects</h3>
-    </a>
+  <button class="back-btn" onclick="showPage('home')">← Back Home</button>
 
-    <a class="app" href="gallery.html">
-      <div class="app-icon">🖼️</div>
-      <h3>Gallery</h3>
-    </a>
-
-    <a class="app" href="contact.html">
-      <div class="app-icon">✉️</div>
-      <h3>Contact</h3>
-    </a>
-
+  <div class="page-banner">
+    <h1>Study Zone</h1>
+    <p>Your personal learning centre.</p>
   </div>
 
-  <div class="no-result" id="noResult">No option found.</div>
+  <div class="page-content">
+    <h2>Choose Your Subject</h2>
+    <p>Open a subject to explore its learning section.</p>
 
-  <div class="info">
+    <div class="page-list">
+      <div class="page-item"><span>⚛</span>Physics</div>
+      <div class="page-item"><span>🧪</span>Chemistry</div>
+      <div class="page-item"><span>∑</span>Mathematics</div>
+      <div class="page-item"><span>अ</span>Hindi</div>
+      <div class="page-item"><span>A</span>English</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- =====================================
+     NOTES
+===================================== -->
+
+<div class="page-view" id="notes">
+
+  <button class="back-btn" onclick="showPage('home')">← Back Home</button>
+
+  <div class="page-banner">
+    <h1>My Notes</h1>
+    <p>A space for ideas, learning notes and important points.</p>
+  </div>
+
+  <div class="page-content">
+    <h2>Personal Notebook</h2>
+    <textarea id="noteText" placeholder="Write your notes here..."
+      style="width:100%;min-height:180px;padding:15px;border-radius:12px;background:#0a1429;color:white;border:1px solid #315b9b;resize:vertical;"></textarea>
+    <br><br>
+    <button class="back-btn" onclick="saveNote()">Save Notes</button>
+    <p id="noteStatus">Your notes stay in this browser on this device.</p>
+  </div>
+
+</div>
+
+<!-- =====================================
+     PRACTICE
+===================================== -->
+
+<div class="page-view" id="practice">
+
+  <button class="back-btn" onclick="showPage('home')">← Back Home</button>
+
+  <div class="page-banner">
+    <h1>Practice Zone</h1>
+    <p>Improve your knowledge through regular practice.</p>
+  </div>
+
+  <div class="page-content">
+    <h2>Practice Areas</h2>
+    <div class="page-list">
+      <div class="page-item"><span>⚛</span>Physics Questions</div>
+      <div class="page-item"><span>🧪</span>Chemistry Questions</div>
+      <div class="page-item"><span>∑</span>Maths Problems</div>
+      <div class="page-item"><span>✎</span>Writing Practice</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- =====================================
+     LIBRARY
+===================================== -->
+
+<div class="page-view" id="library">
+
+  <button class="back-btn" onclick="showPage('home')">← Back Home</button>
+
+  <div class="page-banner">
+    <h1>Knowledge Library</h1>
+    <p>A collection space for study material and useful resources.</p>
+  </div>
+
+  <div class="page-content">
+    <h2>My Collection</h2>
+    <p>Study resources and reading material can be added here in future.</p>
+  </div>
+
+</div>
+
+<!-- =====================================
+     SCIENCE
+===================================== -->
+
+<div class="page-view" id="science">
+
+  <button class="back-btn" onclick="showPage('home')">← Back Home</button>
+
+  <div class="page-banner">
+    <h1>Science Lab</h1>
+    <p>Discover the world through scientific thinking.</p>
+  </div>
+
+  <div class="page-content">
+    <h2>Science Sections</h2>
+    <div class="page-list">
+      <div class="page-item"><span>⚛</span>Physics</div>
+      <div class="page-item"><span>🧪</span>Chemistry</div>
+      <div class="page-item"><span>🔬</span>Experiments</div>
+      <div class="page-item"><span>🌌</span>Space & Science</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- =====================================
+     MATHEMATICS
+===================================== -->
+
+<div class="page-view" id="maths">
+
+  <button class="back-btn" onclick="showPage('home')">← Back Home</button>
+
+  <div class="page-banner">
+    <h1>Mathematics Zone</h1>
+    <p>Think logically. Solve creatively. Learn mathematics.</p>
+  </div>
+
+  <div class="page-content">
+    <h2>Mathematics Topics</h2>
+    <div class="page-list">
+      <div class="page-item"><span>＋</span>Algebra</div>
+      <div class="page-item"><span>π</span>Trigonometry</div>
+      <div class="page-item"><span>∫</span>Calculus</div>
+      <div class="page-item"><span>△</span>Geometry</div>
+      <div class="page-item"><span>∑</span>Statistics</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- =====================================
+     PHYSICS
+===================================== -->
+
+<div class="page-view" id="physics">
+
+  <button class="back-btn" onclick="showPage('home')">← Back Home</button>
+
+  <div class="page-banner">
+    <h1>Physics</h1>
+    <p>Understand motion, energy, matter and the universe.</p>
+  </div>
+
+  <div class="page-content">
+    <h2>Physics Learning Area</h2>
+    <div class="page-list">
+      <div class="page-item"><span>📏</span>Units & Measurements</div>
+      <div class="page-item"><span>➡</span>Motion</div>
+      <div class="page-item"><span>⚡</span>Electricity</div>
+      <div class="page-item"><span>🌊</span>Waves</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- =====================================
+     CHEMISTRY
+===================================== -->
+
+<div class="page-view" id="chemistry">
+
+  <button class="back-btn" onclick="showPage('home')">← Back Home</button>
+
+  <div class="page-banner">
+    <h1>Chemistry</h1>
+    <p>Explore atoms, molecules, reactions and matter.</p>
+  </div>
+
+  <div class="page-content">
+    <h2>Chemistry Learning Area</h2>
+    <div class="page-list">
+      <div class="page-item"><span>⚛</span>Atomic Structure</div>
+      <div class="page-item"><span>🧪</span>Chemical Reactions</div>
+      <div class="page-item"><span>◉</span>Periodic Table</div>
+      <div class="page-item"><span>♧</span>Organic Chemistry</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- =====================================
+     HINDI
+===================================== -->
+
+<div class="page-view" id="hindi">
+
+  <button class="back-btn" onclick="showPage('home')">← Back Home</button>
+
+  <div class="page-banner">
+    <h1>Hindi</h1>
+    <p>हिंदी भाषा, साहित्य और व्याकरण का अध्ययन।</p>
+  </div>
+
+  <div class="page-content">
+    <h2>Hindi Learning Area</h2>
+    <div class="page-list">
+      <div class="page-item"><span>अ</span>व्याकरण</div>
+      <div class="page-item"><span>क</span>साहित्य</div>
+      <div class="page-item"><span>✎</span>लेखन</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- =====================================
+     ENGLISH
+===================================== -->
+
+<div class="page-view" id="english">
+
+  <button class="back-btn" onclick="showPage('home')">← Back Home</button>
+
+  <div class="page-banner">
+    <h1>English</h1>
+    <p>Learn English grammar, vocabulary and communication.</p>
+  </div>
+
+  <div class="page-content">
+    <h2>English Learning Area</h2>
+    <div class="page-list">
+      <div class="page-item"><span>A</span>Grammar</div>
+      <div class="page-item"><span>W</span>Writing</div>
+      <div class="page-item"><span>V</span>Vocabulary</div>
+      <div class="page-item"><span>◉</span>Speaking</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- =====================================
+     CODING
+===================================== -->
+
+<div class="page-view" id="coding">
+
+  <button class="back-btn" onclick="showPage('home')">← Back Home</button>
+
+  <div class="page-banner">
+    <h1>Code Studio</h1>
+    <p>Explore programming, websites and technology.</p>
+  </div>
+
+  <div class="page-content">
+    <h2>Technology Areas</h2>
+    <div class="page-list">
+      <div class="page-item"><span>🐍</span>Python</div>
+      <div class="page-item"><span>🌐</span>Web Development</div>
+      <div class="page-item"><span>📱</span>App Development</div>
+      <div class="page-item"><span>🤖</span>Artificial Intelligence</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- =====================================
+     PROJECTS
+===================================== -->
+
+<div class="page-view" id="projects">
+
+  <button class="back-btn" onclick="showPage('home')">← Back Home</button>
+
+  <div class="page-banner">
+    <h1>My Projects</h1>
+    <p>A place for ideas, experiments and creations.</p>
+  </div>
+
+  <div class="page-content">
+    <h2>Project Collection</h2>
+    <p>New projects and creations will be added here.</p>
+  </div>
+
+</div>
+
+<!-- =====================================
+     GALLERY
+===================================== -->
+
+<div class="page-view" id="gallery">
+
+  <button class="back-btn" onclick="showPage('home')">← Back Home</button>
+
+  <div class="page-banner">
+    <h1>My Gallery</h1>
+    <p>A collection of ideas, designs and achievements.</p>
+  </div>
+
+  <div class="page-content">
+    <h2>Gallery Space</h2>
+    <p>Your gallery section is ready for future images.</p>
+  </div>
+
+</div>
+
+<!-- =====================================
+     PROFILE
+===================================== -->
+
+<div class="page-view" id="profile">
+
+  <button class="back-btn" onclick="showPage('home')">← Back Home</button>
+
+  <div class="page-banner">
+    <h1>About Me</h1>
+    <p>Welcome to my personal digital identity.</p>
+  </div>
+
+  <div class="page-content">
     <h2>SKPD AMIT KUMAR</h2>
-    <p>Student • Technology Learner • Future Developer</p>
-    <p>Learn New Things. Explore New Ideas. Create Something Great.</p>
+    <p>
+      Student • Technology Learner • Future Developer<br>
+      Interested in Physics, Mathematics, Coding,
+      Artificial Intelligence and Technology.
+    </p>
   </div>
+
+</div>
+
+<!-- =====================================
+     CONTACT
+===================================== -->
+
+<div class="page-view" id="contact">
+
+  <button class="back-btn" onclick="showPage('home')">← Back Home</button>
+
+  <div class="page-banner">
+    <h1>Contact</h1>
+    <p>Welcome to the SKPD AMIT KUMAR digital space.</p>
+  </div>
+
+  <div class="page-content">
+    <h2>Thank You For Visiting</h2>
+    <p>More contact features can be added here later.</p>
+  </div>
+
+</div>
 
 </main>
+</div>
 
-<footer>
+<!-- =====================================
+     FOOTER
+===================================== -->
+
+<footer class="footer">
   <h2>SKPD AMIT KUMAR</h2>
-  LEARN • EXPLORE • CREATE<br>
-  Bikapur, Ayodhya, Uttar Pradesh<br>
-  © 2026 SKPD AMIT KUMAR
+  <p>
+    DIGITAL UNIVERSE<br>
+    LEARN • EXPLORE • CREATE<br>
+    Bikapur, Ayodhya, Uttar Pradesh<br>
+    © 2026 SKPD AMIT KUMAR
+  </p>
 </footer>
 
+<!-- =====================================
+     JAVASCRIPT
+===================================== -->
+
 <script>
-const search = document.getElementById("appSearch");
-const apps = document.querySelectorAll(".app");
-const noResult = document.getElementById("noResult");
 
-search.addEventListener("input", function() {
-  let found = 0;
-  const value = this.value.toLowerCase();
+/* PAGE NAVIGATION */
 
-  apps.forEach(function(app) {
-    const match = app.innerText.toLowerCase().includes(value);
-    app.style.display = match ? "flex" : "none";
-    if (match) found++;
+function showPage(pageId, button) {
+
+  const pages = document.querySelectorAll(".page-view");
+
+  pages.forEach(function(page) {
+    page.classList.remove("active");
   });
 
-  noResult.style.display = found ? "none" : "block";
-});
+  const selectedPage = document.getElementById(pageId);
+
+  if (selectedPage) {
+    selectedPage.classList.add("active");
+  }
+
+  document.querySelectorAll(".side-link").forEach(function(link) {
+    link.classList.remove("active");
+  });
+
+  if (button && button.classList.contains("side-link")) {
+    button.classList.add("active");
+  }
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+  history.replaceState(null, "", "#" + pageId);
+}
+
+/* SEARCH */
+
+const appSearch = document.getElementById("appSearch");
+
+if (appSearch) {
+
+  appSearch.addEventListener("input", function() {
+
+    const searchValue = this.value.toLowerCase().trim();
+
+    const cards = document.querySelectorAll("#home .app-card");
+
+    cards.forEach(function(card) {
+
+      const title = card.innerText.toLowerCase();
+      const keywords = (card.dataset.search || "").toLowerCase();
+
+      const matched =
+        title.includes(searchValue) ||
+        keywords.includes(searchValue);
+
+      card.style.display = matched ? "flex" : "none";
+
+    });
+
+  });
+
+}
+
+/* NOTES */
+
+function saveNote() {
+
+  const note = document.getElementById("noteText").value;
+
+  try {
+    localStorage.setItem("skpd_personal_notes", note);
+
+    document.getElementById("noteStatus").innerText =
+      "Notes saved in this browser!";
+  } catch(error) {
+    document.getElementById("noteStatus").innerText =
+      "Notes could not be saved in this browser.";
+  }
+
+}
+
+try {
+  const savedNote = localStorage.getItem("skpd_personal_notes");
+
+  if (savedNote !== null) {
+    document.getElementById("noteText").value = savedNote;
+  }
+} catch(error) {
+  console.log("Notes storage unavailable.");
+}
+
+/* OPEN PAGE FROM URL */
+
+function openInitialPage() {
+
+  const pageId = window.location.hash.replace("#", "");
+
+  if (pageId && document.getElementById(pageId)) {
+    showPage(pageId);
+  }
+
+}
+
+openInitialPage();
+
+/* SERVICE WORKER */
 
 if ("serviceWorker" in navigator) {
+
   window.addEventListener("load", function() {
-    navigator.serviceWorker.register("./sw.js").catch(function(error) {
-      console.log("Service Worker error:", error);
-    });
+
+    navigator.serviceWorker.register("./sw.js")
+      .catch(function(error) {
+        console.log("Service worker:", error);
+      });
+
   });
+
 }
+
 </script>
 
 </body>
