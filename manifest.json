@@ -1,0 +1,17 @@
+{
+  "name": "SKPD AMIT KUMAR",
+  "short_name": "SKPD AMIT",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#071B3D",
+  "theme_color": "#071B3D",
+  "description": "SKPD AMIT KUMAR Official Website",
+  "icons": [
+    {
+      "src": "./SKPD%20Education%20Badge%20Logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
