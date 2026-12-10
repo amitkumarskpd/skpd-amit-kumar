@@ -95,7 +95,9 @@ body.auth-required .auth-screen {
 
 body.auth-required .header,
 body.auth-required .layout,
-body.auth-required .footer {
+body.auth-required .footer,
+body.auth-required .mobile-bottom-nav,
+body.auth-required .mobile-more-menu {
   display:none !important;
 }
 
@@ -786,6 +788,15 @@ body.auth-required .footer {
 }
 
 /* =====================================
+   MOBILE NAVIGATION DEFAULT
+===================================== */
+
+.mobile-bottom-nav,
+.mobile-more-menu {
+  display:none;
+}
+
+/* =====================================
    RESPONSIVE
 ===================================== */
 
@@ -806,6 +817,7 @@ body.auth-required .footer {
 }
 
 @media(max-width:650px) {
+
   .header {
     padding:13px 4%;
   }
@@ -822,27 +834,13 @@ body.auth-required .footer {
     display:block;
     width:93%;
     margin:15px auto;
+    padding-bottom:85px;
   }
+
+  /* MOBILE SIDEBAR HIDE */
 
   .sidebar {
-    position:static;
-    display:flex;
-    overflow-x:auto;
-    gap:5px;
-    padding:9px;
-    margin-bottom:18px;
-    white-space:nowrap;
-  }
-
-  .side-heading {
-    display:none;
-  }
-
-  .side-link {
-    width:auto;
-    flex-shrink:0;
-    padding:10px 13px;
-    font-size:12px;
+    display:none !important;
   }
 
   .hero {
@@ -912,6 +910,103 @@ body.auth-required .footer {
     padding:8px 10px;
     font-size:11px;
   }
+
+  /* BOTTOM NAVIGATION */
+
+  .mobile-bottom-nav {
+    display:grid;
+    grid-template-columns:repeat(5,minmax(0,1fr));
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    min-height:68px;
+    padding:7px 5px calc(7px + env(safe-area-inset-bottom));
+    background:rgba(7,11,25,.97);
+    border-top:1px solid rgba(75,160,255,.35);
+    backdrop-filter:blur(18px);
+    z-index:1000;
+    box-shadow:0 -5px 25px rgba(0,0,0,.35);
+  }
+
+  .mobile-nav-btn {
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:4px;
+    border:0;
+    background:transparent;
+    color:#aab8d2;
+    font-size:10px;
+    cursor:pointer;
+    transition:.2s;
+  }
+
+  .mobile-nav-btn .nav-icon {
+    font-size:22px;
+    line-height:1;
+  }
+
+  .mobile-nav-btn.active {
+    color:#35c8ff;
+    text-shadow:0 0 12px #087bff;
+  }
+
+  .mobile-nav-btn.active .nav-icon {
+    transform:translateY(-2px);
+  }
+
+  /* MORE MENU */
+
+  .mobile-more-menu {
+    position:fixed;
+    display:none;
+    right:12px;
+    bottom:78px;
+    width:195px;
+    padding:9px;
+    background:rgba(16,24,46,.98);
+    border:1px solid rgba(75,160,255,.4);
+    border-radius:16px;
+    box-shadow:0 0 25px rgba(0,100,255,.3);
+    z-index:1001;
+  }
+
+  .mobile-more-menu.open {
+    display:block;
+    animation:appear .2s ease;
+  }
+
+  .mobile-more-item {
+    width:100%;
+    padding:13px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    color:#dceaff;
+    background:transparent;
+    border:0;
+    border-radius:10px;
+    text-align:left;
+    cursor:pointer;
+    font-size:13px;
+  }
+
+  .mobile-more-item:hover {
+    background:rgba(0,123,255,.2);
+    color:#35c8ff;
+  }
+
+  .mobile-more-item span {
+    font-size:19px;
+    width:25px;
+    text-align:center;
+  }
+
+  .footer {
+    margin-bottom:75px;
+  }
 }
 
 @media(max-width:360px) {
@@ -951,8 +1046,6 @@ body.auth-required .footer {
       </button>
     </div>
 
-    <!-- EMAIL LOGIN -->
-
     <div id="emailAuth">
 
       <div id="emailModeTitle" style="color:#35c8ff;font-size:15px;font-weight:bold;margin-bottom:12px;">
@@ -960,22 +1053,12 @@ body.auth-required .footer {
       </div>
 
       <label class="auth-label" for="authEmail">Email Address</label>
-      <input
-        class="auth-input"
-        id="authEmail"
-        type="email"
-        placeholder="Enter your email"
-        autocomplete="email"
-      >
+      <input class="auth-input" id="authEmail" type="email"
+        placeholder="Enter your email" autocomplete="email">
 
       <label class="auth-label" for="authPassword">Password</label>
-      <input
-        class="auth-input"
-        id="authPassword"
-        type="password"
-        placeholder="Enter password"
-        autocomplete="current-password"
-      >
+      <input class="auth-input" id="authPassword" type="password"
+        placeholder="Enter password" autocomplete="current-password">
 
       <button class="auth-main-btn" id="emailSubmitBtn" onclick="emailLogin()">
         Login
@@ -988,8 +1071,6 @@ body.auth-required .footer {
 
     </div>
 
-    <!-- PHONE OTP LOGIN -->
-
     <div id="phoneAuth" style="display:none;">
 
       <div style="color:#35c8ff;font-size:15px;font-weight:bold;margin-bottom:12px;">
@@ -998,13 +1079,8 @@ body.auth-required .footer {
 
       <label class="auth-label" for="phoneNumber">Phone Number</label>
 
-      <input
-        class="auth-input"
-        id="phoneNumber"
-        type="tel"
-        placeholder="+91 9876543210"
-        autocomplete="tel"
-      >
+      <input class="auth-input" id="phoneNumber" type="tel"
+        placeholder="+91 9876543210" autocomplete="tel">
 
       <div id="recaptcha-container"></div>
 
@@ -1016,15 +1092,9 @@ body.auth-required .footer {
 
         <label class="auth-label" for="phoneOTP">Enter SMS OTP</label>
 
-        <input
-          class="auth-input"
-          id="phoneOTP"
-          type="text"
-          inputmode="numeric"
-          maxlength="6"
-          placeholder="Enter 6-digit OTP"
-          autocomplete="one-time-code"
-        >
+        <input class="auth-input" id="phoneOTP" type="text"
+          inputmode="numeric" maxlength="6"
+          placeholder="Enter 6-digit OTP" autocomplete="one-time-code">
 
         <button class="auth-main-btn" onclick="verifyPhoneOTP()">
           Verify OTP & Login
@@ -1119,8 +1189,6 @@ body.auth-required .footer {
 
 </aside>
 
-<!-- MAIN CONTENT -->
-
 <main class="content">
 
 <div class="page-view active" id="home">
@@ -1146,13 +1214,8 @@ body.auth-required .footer {
   </section>
 
   <div class="search-wrap">
-    <input
-      class="search-box"
-      id="appSearch"
-      type="search"
-      placeholder="⌕ Search your digital space..."
-      autocomplete="off"
-    >
+    <input class="search-box" id="appSearch" type="search"
+      placeholder="⌕ Search your digital space..." autocomplete="off">
   </div>
 
   <section class="section">
@@ -1660,6 +1723,77 @@ body.auth-required .footer {
 </main>
 </div>
 
+<!-- =====================================
+     MOBILE MORE MENU
+===================================== -->
+
+<div class="mobile-more-menu" id="mobileMoreMenu">
+
+  <button class="mobile-more-item" onclick="showPage('discover')">
+    <span>✧</span> Discover
+  </button>
+
+  <button class="mobile-more-item" onclick="showPage('study')">
+    <span>▣</span> Study Zone
+  </button>
+
+  <button class="mobile-more-item" onclick="showPage('practice')">
+    <span>✎</span> Practice
+  </button>
+
+  <button class="mobile-more-item" onclick="showPage('coding')">
+    <span>⌘</span> Coding
+  </button>
+
+  <button class="mobile-more-item" onclick="showPage('projects')">
+    <span>◇</span> Projects
+  </button>
+
+</div>
+
+<!-- =====================================
+     MOBILE BOTTOM NAVIGATION
+===================================== -->
+
+<nav class="mobile-bottom-nav">
+
+  <button class="mobile-nav-btn active"
+    id="mobileHome"
+    onclick="showPage('home')">
+    <span class="nav-icon">⌂</span>
+    <span>Home</span>
+  </button>
+
+  <button class="mobile-nav-btn"
+    id="mobileNotes"
+    onclick="showPage('notes')">
+    <span class="nav-icon">▤</span>
+    <span>Notes</span>
+  </button>
+
+  <button class="mobile-nav-btn"
+    id="mobileLibrary"
+    onclick="showPage('library')">
+    <span class="nav-icon">▥</span>
+    <span>Library</span>
+  </button>
+
+  <button class="mobile-nav-btn"
+    id="mobileProfile"
+    onclick="showPage('profile')">
+    <span class="nav-icon">◎</span>
+    <span>My Account</span>
+  </button>
+
+  <button class="mobile-nav-btn"
+    id="mobileMoreButton"
+    onclick="toggleMoreMenu()">
+    <span class="nav-icon">⋮</span>
+    <span>More</span>
+  </button>
+
+</nav>
+
 <!-- FOOTER -->
 
 <footer class="footer">
@@ -2081,6 +2215,25 @@ if (auth) {
 }
 
 /* =====================================
+   MOBILE MORE MENU
+===================================== */
+
+function toggleMoreMenu() {
+
+  const menu = document.getElementById("mobileMoreMenu");
+
+  menu.classList.toggle("open");
+
+}
+
+function closeMoreMenu() {
+
+  document.getElementById("mobileMoreMenu")
+    .classList.remove("open");
+
+}
+
+/* =====================================
    PAGE NAVIGATION
 ===================================== */
 
@@ -2105,6 +2258,33 @@ function showPage(pageId,button) {
   if (button && button.classList.contains("side-link")) {
     button.classList.add("active");
   }
+
+  const mobileButtons = document.querySelectorAll(".mobile-nav-btn");
+
+  mobileButtons.forEach(function(btn) {
+    btn.classList.remove("active");
+  });
+
+  const mobileButtonIds = {
+    home:"mobileHome",
+    notes:"mobileNotes",
+    library:"mobileLibrary",
+    profile:"mobileProfile"
+  };
+
+  if (mobileButtonIds[pageId]) {
+
+    document.getElementById(mobileButtonIds[pageId])
+      .classList.add("active");
+
+  } else {
+
+    document.getElementById("mobileMoreButton")
+      .classList.add("active");
+
+  }
+
+  closeMoreMenu();
 
   window.scrollTo({
     top:0,
