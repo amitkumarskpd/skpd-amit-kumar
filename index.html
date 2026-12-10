@@ -4,11 +4,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>SKPD AMIT KUMAR</title>
 
 <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#071329">
-<meta name="description" content="SKPD AMIT KUMAR - Learn, Explore and Create.">
+<meta name="description" content="SKPD AMIT KUMAR - Learn, Explore and Create">
 
 <style>
 * {
@@ -21,56 +22,58 @@
 body {
   font-family: Arial, sans-serif;
   color: white;
-  background: #071329;
+  background: #050d20;
   overflow-x: hidden;
 }
 
-body::before {
-  content: "";
-  position: fixed;
-  width: 350px;
-  height: 350px;
-  background: #087bff;
-  filter: blur(150px);
-  opacity: 0.22;
-  top: 100px;
-  left: -150px;
-  z-index: -1;
-}
-
+body::before,
 body::after {
   content: "";
   position: fixed;
-  width: 350px;
-  height: 350px;
-  background: #9b35ff;
-  filter: blur(150px);
-  opacity: 0.20;
-  bottom: 0;
-  right: -150px;
+  width: 300px;
+  height: 300px;
+  filter: blur(120px);
+  border-radius: 50%;
   z-index: -1;
+  pointer-events: none;
 }
 
-/* Navigation */
+body::before {
+  background: #087bff;
+  top: 100px;
+  left: -150px;
+  opacity: .35;
+}
+
+body::after {
+  background: #a020ff;
+  bottom: 0;
+  right: -150px;
+  opacity: .30;
+}
+
+/* NAVIGATION */
+
 nav {
   position: sticky;
   top: 0;
   z-index: 1000;
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
   flex-wrap: wrap;
-  padding: 18px 7%;
-  background: rgba(7,19,41,0.94);
+  gap: 15px;
+  padding: 15px 5%;
+  background: rgba(5,13,32,.96);
   backdrop-filter: blur(15px);
-  border-bottom: 1px solid rgba(0,195,255,0.25);
+  border-bottom: 1px solid #168cff;
+  box-shadow: 0 3px 20px rgba(0,140,255,.2);
 }
 
 .brand {
   font-size: 23px;
   font-weight: bold;
-  color: #52d8ff;
-  letter-spacing: 1px;
+  color: #50dcff;
   text-decoration: none;
   text-shadow: 0 0 15px #009dff;
 }
@@ -78,47 +81,52 @@ nav {
 .nav-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 9px;
 }
 
 .nav-links a {
-  color: #dcecff;
-  text-decoration: none;
-  padding: 10px 13px;
-  border-radius: 10px;
-  transition: 0.3s;
-  font-size: 14px;
-}
-
-.nav-links a:hover {
   color: white;
-  background: #087bff;
-  box-shadow: 0 0 15px #087bff;
+  text-decoration: none;
+  padding: 10px 14px;
+  border: 1px solid rgba(50,180,255,.45);
+  border-radius: 10px;
+  font-size: 13px;
+  transition: .3s;
+  background: rgba(0,100,255,.07);
 }
 
-/* Home Banner */
+.nav-links a:hover,
+.nav-links a:focus {
+  color: white;
+  border-color: #48ddff;
+  background: linear-gradient(90deg,#087bff,#842dff);
+  box-shadow: 0 0 12px #087bff, 0 0 25px rgba(0,140,255,.5);
+  transform: translateY(-3px);
+}
+
+/* TOP BANNER */
+
 .team-banner {
-  width: 90%;
-  max-width: 1100px;
-  height: clamp(105px, 18vw, 190px);
   display: block;
-  margin: 28px auto 0;
+  width: 90%;
+  max-width: 1000px;
+  height: clamp(85px,12vw,135px);
+  margin: 12px auto 0;
   object-fit: contain;
-width: 100%;
-height: auto;
   object-position: center;
-  border-radius: 16px;
-  border: 1px solid rgba(70,190,255,0.45);
-  box-shadow: 0 0 22px rgba(0,140,255,0.25);
+  border: 1px solid rgba(65,190,255,.5);
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0,140,255,.3);
 }
 
-/* Hero */
+/* HERO */
+
 .hero {
   min-height: 390px;
-  padding: 65px 20px 75px;
+  padding: 65px 20px;
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
   text-align: center;
 }
 
@@ -129,77 +137,81 @@ height: auto;
 .tag {
   display: inline-block;
   padding: 10px 20px;
-  border: 1px solid #20cfff;
-  color: #62dcff;
+  color: #58dcff;
+  border: 1px solid #28cfff;
   border-radius: 30px;
-  margin-bottom: 25px;
-  background: rgba(0,180,255,0.08);
-  box-shadow: 0 0 18px rgba(0,180,255,0.2);
+  margin-bottom: 22px;
+  background: rgba(0,150,255,.1);
+  box-shadow: 0 0 15px rgba(0,170,255,.25);
 }
 
 .hero h1 {
-  font-size: clamp(38px, 7vw, 75px);
-  line-height: 1.15;
-  margin-bottom: 20px;
-  text-shadow: 0 0 25px rgba(0,153,255,0.5);
+  font-size: clamp(36px,7vw,75px);
+  margin-bottom: 18px;
+  text-shadow: 0 0 25px #087bff;
 }
 
 .hero h1 span {
-  color: #54d9ff;
+  color: #55ddff;
 }
 
 .hero p {
-  color: #b6c9e5;
-  font-size: 18px;
+  color: #b9cce8;
+  font-size: 17px;
   line-height: 1.8;
-  margin-bottom: 30px;
+  margin-bottom: 28px;
 }
+
+/* BUTTONS */
 
 .main-btn {
   display: inline-block;
-  padding: 15px 28px;
-  background: linear-gradient(90deg,#087bff,#8b42ff);
+  padding: 14px 25px;
   color: white;
-  border-radius: 30px;
   text-decoration: none;
+  border: 1px solid #5bdfff;
+  border-radius: 12px;
+  background: linear-gradient(100deg,#087bff,#852dff);
   font-weight: bold;
-  box-shadow: 0 0 22px rgba(50,120,255,0.5);
-  transition: 0.3s;
+  box-shadow: 0 0 12px #087bff;
+  transition: .3s;
 }
 
 .main-btn:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 0 30px #278bff;
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 0 15px #00cfff, 0 0 30px #087bff;
 }
 
-/* Sections */
+/* SECTIONS */
+
 section {
-  max-width: 1100px;
   width: 90%;
-  margin: 45px auto;
-  padding: 45px 30px;
-  background: rgba(17,35,67,0.75);
-  border: 1px solid rgba(91,180,255,0.2);
-  border-radius: 22px;
-  box-shadow: 0 0 25px rgba(0,110,255,0.08);
+  max-width: 1100px;
+  margin: 35px auto;
+  padding: 38px 28px;
+  background: rgba(13,32,65,.88);
+  border: 1px solid rgba(65,170,255,.45);
+  border-radius: 20px;
+  box-shadow: 0 0 18px rgba(0,110,255,.12);
+  scroll-margin-top: 90px;
 }
 
 .section-title {
   text-align: center;
-  font-size: 32px;
   color: #5bdcff;
-  margin-bottom: 28px;
-  text-shadow: 0 0 15px rgba(0,190,255,0.35);
+  font-size: 30px;
+  margin-bottom: 25px;
+  text-shadow: 0 0 15px #087bff;
 }
 
-section p {
-  color: #c2d2e9;
+section > p {
+  color: #c4d5ee;
   line-height: 1.9;
-  font-size: 16px;
   text-align: center;
 }
 
-/* Cards */
+/* CARDS */
+
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
@@ -207,86 +219,116 @@ section p {
 }
 
 .card {
-  padding: 28px 18px;
-  background: #10264a;
-  border: 1px solid #24558c;
-  border-radius: 18px;
+  padding: 25px 17px;
   text-align: center;
-  transition: 0.3s;
+  background: linear-gradient(145deg,#102b52,#101a3c);
+  border: 1px solid #277ac0;
+  border-radius: 16px;
+  transition: .35s;
+  box-shadow: inset 0 0 12px rgba(0,130,255,.08);
 }
 
 .card:hover {
   transform: translateY(-7px);
-  border-color: #39d6ff;
-  box-shadow: 0 0 22px rgba(0,170,255,0.3);
+  border-color: #52e4ff;
+  box-shadow: 0 0 12px #087bff, 0 0 25px rgba(0,160,255,.3);
 }
 
 .card .icon {
-  font-size: 38px;
-  margin-bottom: 15px;
+  font-size: 37px;
+  margin-bottom: 13px;
 }
 
 .card h3 {
-  color: #65dfff;
+  color: #62dcff;
   margin-bottom: 12px;
 }
 
 .card p {
+  color: #bdcce2;
   font-size: 14px;
+  line-height: 1.7;
 }
 
 .card-link {
-  text-decoration: none;
-  color: inherit;
   display: block;
+  color: inherit;
+  text-decoration: none;
 }
 
-/* Footer */
+/* EXTRA LINKS */
+
+.option-btn {
+  display: inline-block;
+  margin: 7px;
+  padding: 12px 20px;
+  color: #fff;
+  text-decoration: none;
+  border: 1px solid #399fff;
+  border-radius: 10px;
+  background: #10264a;
+  transition: .3s;
+}
+
+.option-btn:hover {
+  background: linear-gradient(90deg,#087bff,#8b35ff);
+  border-color: #65e6ff;
+  box-shadow: 0 0 15px #087bff;
+}
+
+/* FOOTER */
+
 footer {
-  margin-top: 60px;
+  margin-top: 45px;
   padding: 35px 15px;
   text-align: center;
-  background: #040c1b;
-  border-top: 1px solid #164b78;
+  background: #030918;
+  border-top: 1px solid #1679c5;
 }
 
 footer h2 {
   color: #55d8ff;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
+  text-shadow: 0 0 12px #087bff;
 }
 
 footer p {
-  color: #9eb5d4;
-  line-height: 1.8;
+  color: #a9bfdc;
+  line-height: 1.9;
 }
 
-/* Mobile */
+/* MOBILE */
+
 @media(max-width:700px) {
+
   nav {
     justify-content: center;
-    gap: 15px;
-    padding: 15px 8px;
+    padding: 13px 8px;
+  }
+
+  .brand {
+    width: 100%;
+    text-align: center;
   }
 
   .nav-links {
     justify-content: center;
-    gap: 5px;
+    gap: 6px;
   }
 
   .nav-links a {
-    padding: 9px;
+    padding: 8px 10px;
     font-size: 12px;
   }
 
   .team-banner {
     width: 94%;
-    height: 105px;
-    border-radius: 10px;
+    height: 95px;
   }
 
   .hero {
-    min-height: 350px;
-    padding: 55px 15px;
+    min-height: 320px;
+    padding: 45px 15px;
   }
 
   .hero p {
@@ -294,17 +336,20 @@ footer p {
   }
 
   section {
-    padding: 30px 18px;
+    padding: 28px 17px;
   }
 
   .section-title {
-    font-size: 26px;
+    font-size: 25px;
   }
 }
+
 </style>
 </head>
 
 <body>
+
+<!-- NAVIGATION -->
 
 <nav>
   <a class="brand" href="#home">SKPD AMIT</a>
@@ -315,21 +360,26 @@ footer p {
     <a href="education.html">🎓 Education</a>
     <a href="#skills">💻 Skills</a>
     <a href="#projects">🚀 Projects</a>
+    <a href="#gallery">🖼️ Gallery</a>
     <a href="#contact">✉️ Contact</a>
   </div>
 </nav>
 
-<!-- Team Meeting Banner -->
+<!-- BANNER -->
+
 <img
   class="team-banner"
   src="./Neon%20Blue%20Team%20Meeting%20Banner.png"
-  alt="Team Meeting - Group Discussion and Teamwork"
+  alt="Team Meeting and Teamwork"
 >
 
-<!-- Home -->
+<!-- HOME -->
+
 <div class="hero" id="home">
+
   <div class="hero-content">
-    <div class="tag">WELCOME TO MY DIGITAL WORLD</div>
+
+    <div class="tag">✨ WELCOME TO MY DIGITAL WORLD</div>
 
     <h1>SKPD <span>AMIT KUMAR</span></h1>
 
@@ -341,11 +391,17 @@ footer p {
     <a href="education.html" class="main-btn">
       Explore My Education →
     </a>
+
   </div>
+
 </div>
 
+<!-- ABOUT -->
+
 <section id="about">
+
   <h2 class="section-title">👤 ABOUT ME</h2>
+
   <p>
     Hello! Welcome to my official website.
     I am a student and technology learner.
@@ -354,12 +410,59 @@ footer p {
     My goal is to learn new things and create
     something useful for the future.
   </p>
+
 </section>
 
+<!-- EDUCATION -->
+
+<section id="education">
+
+  <h2 class="section-title">🎓 MY EDUCATION</h2>
+
+  <div class="cards">
+
+    <a href="education.html" class="card-link">
+      <div class="card">
+        <div class="icon">📚</div>
+        <h3>Study Materials</h3>
+        <p>Explore my subjects and learning journey.</p>
+      </div>
+    </a>
+
+    <a href="education.html" class="card-link">
+      <div class="card">
+        <div class="icon">🧪</div>
+        <h3>Science</h3>
+        <p>Physics and Chemistry learning.</p>
+      </div>
+    </a>
+
+    <a href="education.html" class="card-link">
+      <div class="card">
+        <div class="icon">📐</div>
+        <h3>Mathematics</h3>
+        <p>Maths concepts and problem solving.</p>
+      </div>
+    </a>
+
+  </div>
+
+  <p style="margin-top:25px">
+    <a href="education.html" class="main-btn">
+      Open Education Page →
+    </a>
+  </p>
+
+</section>
+
+<!-- SKILLS -->
+
 <section id="skills">
+
   <h2 class="section-title">💻 MY SKILLS</h2>
 
   <div class="cards">
+
     <div class="card">
       <div class="icon">🐍</div>
       <h3>Python</h3>
@@ -383,13 +486,31 @@ footer p {
       <h3>Artificial Intelligence</h3>
       <p>Learning about future technology.</p>
     </div>
+
+    <div class="card">
+      <div class="icon">📱</div>
+      <h3>App Development</h3>
+      <p>Learning to create mobile apps.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🎮</div>
+      <h3>Game Development</h3>
+      <p>Exploring games and interactive design.</p>
+    </div>
+
   </div>
+
 </section>
 
+<!-- PROJECTS -->
+
 <section id="projects">
+
   <h2 class="section-title">🚀 MY PROJECTS</h2>
 
   <div class="cards">
+
     <div class="card">
       <div class="icon">🌍</div>
       <h3>My Website</h3>
@@ -407,24 +528,99 @@ footer p {
       <h3>AI Projects</h3>
       <p>Exploring Artificial Intelligence.</p>
     </div>
+
+    <div class="card">
+      <div class="icon">🎮</div>
+      <h3>Games</h3>
+      <p>Creative game development ideas.</p>
+    </div>
+
   </div>
+
 </section>
 
+<!-- GALLERY -->
+
+<section id="gallery">
+
+  <h2 class="section-title">🖼️ MY GALLERY</h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="icon">💡</div>
+      <h3>Ideas</h3>
+      <p>New ideas and creative thinking.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🌟</div>
+      <h3>Achievements</h3>
+      <p>My learning and achievements.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🌐</div>
+      <h3>Technology</h3>
+      <p>Discovering the digital world.</p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- QUICK OPTIONS -->
+
+<section id="more">
+
+  <h2 class="section-title">✨ QUICK OPTIONS</h2>
+
+  <div style="text-align:center">
+
+    <a href="#home" class="option-btn">🏠 Home</a>
+    <a href="#about" class="option-btn">👤 About</a>
+    <a href="education.html" class="option-btn">🎓 Education</a>
+    <a href="#skills" class="option-btn">💻 Skills</a>
+    <a href="#projects" class="option-btn">🚀 Projects</a>
+    <a href="#gallery" class="option-btn">🖼️ Gallery</a>
+    <a href="#contact" class="option-btn">✉️ Contact</a>
+
+  </div>
+
+</section>
+
+<!-- CONTACT -->
+
 <section id="contact">
+
   <h2 class="section-title">✉️ CONTACT</h2>
+
   <p>
     Thank you for visiting my website!<br>
     Welcome to my learning and technology journey.
   </p>
+
+  <p style="margin-top:20px">
+    <a href="#home" class="main-btn">
+      Back To Home ↑
+    </a>
+  </p>
+
 </section>
 
+<!-- FOOTER -->
+
 <footer>
+
   <h2>SKPD AMIT KUMAR</h2>
+
   <p>
     LEARN • EXPLORE • CREATE<br>
     Bikapur, Ayodhya, Uttar Pradesh
   </p>
+
   <p>© 2026 SKPD AMIT KUMAR</p>
+
 </footer>
 
 <script>
@@ -432,7 +628,7 @@ if ("serviceWorker" in navigator) {
   window.addEventListener("load", function() {
     navigator.serviceWorker.register("./sw.js")
       .catch(function(error) {
-        console.log("Service Worker registration failed:", error);
+        console.log("Service Worker error:", error);
       });
   });
 }
