@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -25,7 +25,6 @@ body {
   overflow-x: hidden;
 }
 
-/* Background Lighting */
 body::before {
   content: "";
   position: fixed;
@@ -92,15 +91,29 @@ nav {
 }
 
 .nav-links a:hover {
-  color: #ffffff;
+  color: white;
   background: #087bff;
   box-shadow: 0 0 15px #087bff;
 }
 
+/* Home Banner */
+.team-banner {
+  width: 90%;
+  max-width: 1100px;
+  height: clamp(105px, 18vw, 190px);
+  display: block;
+  margin: 28px auto 0;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 16px;
+  border: 1px solid rgba(70,190,255,0.45);
+  box-shadow: 0 0 22px rgba(0,140,255,0.25);
+}
+
 /* Hero */
 .hero {
-  min-height: 570px;
-  padding: 110px 20px 90px;
+  min-height: 390px;
+  padding: 65px 20px 75px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -220,7 +233,6 @@ section p {
   font-size: 14px;
 }
 
-/* Links */
 .card-link {
   text-decoration: none;
   color: inherit;
@@ -264,9 +276,15 @@ footer p {
     font-size: 12px;
   }
 
+  .team-banner {
+    width: 94%;
+    height: 105px;
+    border-radius: 10px;
+  }
+
   .hero {
-    min-height: 480px;
-    padding: 75px 15px;
+    min-height: 350px;
+    padding: 55px 15px;
   }
 
   .hero p {
@@ -286,7 +304,6 @@ footer p {
 
 <body>
 
-<!-- Navigation -->
 <nav>
   <a class="brand" href="#home">SKPD AMIT</a>
 
@@ -299,6 +316,13 @@ footer p {
     <a href="#contact">✉️ Contact</a>
   </div>
 </nav>
+
+<!-- Team Meeting Banner -->
+<img
+  class="team-banner"
+  src="./%23%20Neon%20Blue%20Team%20Meeting%20Banner.png"
+  alt="Team Meeting - Group Discussion and Teamwork"
+>
 
 <!-- Home -->
 <div class="hero" id="home">
@@ -318,10 +342,8 @@ footer p {
   </div>
 </div>
 
-<!-- About -->
 <section id="about">
   <h2 class="section-title">👤 ABOUT ME</h2>
-
   <p>
     Hello! Welcome to my official website.
     I am a student and technology learner.
@@ -332,12 +354,10 @@ footer p {
   </p>
 </section>
 
-<!-- Skills -->
 <section id="skills">
   <h2 class="section-title">💻 MY SKILLS</h2>
 
   <div class="cards">
-
     <div class="card">
       <div class="icon">🐍</div>
       <h3>Python</h3>
@@ -361,16 +381,13 @@ footer p {
       <h3>Artificial Intelligence</h3>
       <p>Learning about future technology.</p>
     </div>
-
   </div>
 </section>
 
-<!-- Projects -->
 <section id="projects">
   <h2 class="section-title">🚀 MY PROJECTS</h2>
 
   <div class="cards">
-
     <div class="card">
       <div class="icon">🌍</div>
       <h3>My Website</h3>
@@ -388,21 +405,17 @@ footer p {
       <h3>AI Projects</h3>
       <p>Exploring Artificial Intelligence.</p>
     </div>
-
   </div>
 </section>
 
-<!-- Contact -->
 <section id="contact">
   <h2 class="section-title">✉️ CONTACT</h2>
-
   <p>
     Thank you for visiting my website!<br>
     Welcome to my learning and technology journey.
   </p>
 </section>
 
-<!-- Footer -->
 <footer>
   <h2>SKPD AMIT KUMAR</h2>
   <p>
@@ -412,7 +425,6 @@ footer p {
   <p>© 2026 SKPD AMIT KUMAR</p>
 </footer>
 
-<!-- Service Worker Registration -->
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function() {
@@ -426,4 +438,3 @@ if ("serviceWorker" in navigator) {
 
 </body>
 </html>
-```
