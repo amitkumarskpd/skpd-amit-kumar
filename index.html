@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -103,15 +104,15 @@ nav {
   transform: translateY(-3px);
 }
 
-/* TOP BANNER */
+/* TOP BANNER - FULL IMAGE */
 
 .team-banner {
   display: block;
   width: 98%;
   max-width: 1400px;
-  height: 280px;
+  height: auto;
   margin: 15px auto;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
   border: 1px solid #41beff;
   border-radius: 16px;
@@ -296,7 +297,7 @@ footer p {
   line-height: 1.9;
 }
 
-/* MOBILE */
+/* MOBILE RESPONSIVE */
 
 @media(max-width:700px) {
 
@@ -322,7 +323,8 @@ footer p {
 
   .team-banner {
     width: 96%;
-    height: 170px;
+    height: auto;
+    object-fit: contain;
   }
 
   .hero {
