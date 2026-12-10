@@ -4,9 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
 <title>SKPD AMIT KUMAR</title>
-
 <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#071329">
 <meta name="description" content="SKPD AMIT KUMAR - Learn, Explore and Create">
@@ -16,622 +14,350 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  scroll-behavior: smooth;
 }
-
 body {
   font-family: Arial, sans-serif;
   color: white;
-  background: #050d20;
+  background: #050b18;
+  min-height: 100vh;
   overflow-x: hidden;
 }
-
-body::before,
-body::after {
+body::before {
   content: "";
   position: fixed;
-  width: 300px;
-  height: 300px;
-  filter: blur(120px);
-  border-radius: 50%;
-  z-index: -1;
-  pointer-events: none;
-}
-
-body::before {
+  width: 350px;
+  height: 350px;
   background: #087bff;
+  filter: blur(150px);
+  opacity: .25;
   top: 100px;
   left: -150px;
-  opacity: .35;
+  z-index: -1;
 }
-
-body::after {
-  background: #a020ff;
-  bottom: 0;
-  right: -150px;
-  opacity: .30;
-}
-
-/* NAVIGATION */
-
-nav {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
+header {
+  padding: 18px 5%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
   gap: 15px;
-  padding: 15px 5%;
-  background: rgba(5,13,32,.96);
-  backdrop-filter: blur(15px);
+  flex-wrap: wrap;
+  background: rgba(5,13,32,.95);
   border-bottom: 1px solid #168cff;
-  box-shadow: 0 3px 20px rgba(0,140,255,.2);
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
-
-.brand {
+.logo {
+  color: #55ddff;
   font-size: 23px;
   font-weight: bold;
-  color: #50dcff;
   text-decoration: none;
-  text-shadow: 0 0 15px #009dff;
+  text-shadow: 0 0 15px #087bff;
 }
-
-.nav-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-}
-
-.nav-links a {
-  color: white;
-  text-decoration: none;
-  padding: 10px 14px;
-  border: 1px solid rgba(50,180,255,.45);
-  border-radius: 10px;
+.header-label {
+  color: #a9bfdc;
   font-size: 13px;
-  transition: .3s;
-  background: rgba(0,100,255,.07);
 }
-
-.nav-links a:hover,
-.nav-links a:focus {
-  color: white;
-  border-color: #48ddff;
-  background: linear-gradient(90deg,#087bff,#842dff);
-  box-shadow: 0 0 12px #087bff, 0 0 25px rgba(0,140,255,.5);
-  transform: translateY(-3px);
-}
-
-/* TOP BANNER - FULL IMAGE */
-
-.team-banner {
-  display: block;
-  width: 100%;
-  max-width: 1400px;
-  height: auto;
-  max-height: none;
-  margin: 15px auto;
-  object-fit: unset;
-  object-position: center;
-  border: 1px solid #41beff;
-  border-radius: 0;
-  box-shadow: 0 0 22px #087bff;
-}
-
-/* HERO */
-
 .hero {
-  min-height: 390px;
-  padding: 65px 20px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
   text-align: center;
+  padding: 55px 15px 35px;
 }
-
-.hero-content {
-  max-width: 850px;
-}
-
-.tag {
-  display: inline-block;
-  padding: 10px 20px;
-  color: #58dcff;
-  border: 1px solid #28cfff;
+.hero .welcome {
+  color: #55ddff;
+  border: 1px solid #168cff;
   border-radius: 30px;
+  padding: 10px 17px;
+  display: inline-block;
   margin-bottom: 22px;
-  background: rgba(0,150,255,.1);
-  box-shadow: 0 0 15px rgba(0,170,255,.25);
+  background: #10264a;
 }
-
 .hero h1 {
-  font-size: clamp(36px,7vw,75px);
-  margin-bottom: 18px;
-  text-shadow: 0 0 25px #087bff;
+  font-size: clamp(32px,6vw,58px);
+  margin-bottom: 15px;
 }
-
 .hero h1 span {
   color: #55ddff;
 }
-
 .hero p {
   color: #b9cce8;
-  font-size: 17px;
   line-height: 1.8;
-  margin-bottom: 28px;
 }
-
-/* BUTTONS */
-
-.main-btn {
-  display: inline-block;
-  padding: 14px 25px;
+.search {
+  width: min(500px,90%);
+  margin: 25px auto 0;
+}
+.search input {
+  width: 100%;
+  padding: 15px 18px;
+  border: 1px solid #278cff;
+  border-radius: 13px;
+  outline: none;
   color: white;
-  text-decoration: none;
-  border: 1px solid #5bdfff;
-  border-radius: 12px;
-  background: linear-gradient(100deg,#087bff,#852dff);
-  font-weight: bold;
-  box-shadow: 0 0 12px #087bff;
-  transition: .3s;
+  background: #101e38;
+  font-size: 15px;
 }
-
-.main-btn:hover {
-  transform: translateY(-4px) scale(1.04);
-  box-shadow: 0 0 15px #00cfff, 0 0 30px #087bff;
-}
-
-/* SECTIONS */
-
-section {
-  width: 90%;
-  max-width: 1100px;
-  margin: 35px auto;
-  padding: 38px 28px;
-  background: rgba(13,32,65,.88);
-  border: 1px solid rgba(65,170,255,.45);
-  border-radius: 20px;
-  box-shadow: 0 0 18px rgba(0,110,255,.12);
-  scroll-margin-top: 90px;
-}
-
-.section-title {
-  text-align: center;
-  color: #5bdcff;
-  font-size: 30px;
-  margin-bottom: 25px;
-  text-shadow: 0 0 15px #087bff;
-}
-
-section > p {
-  color: #c4d5ee;
-  line-height: 1.9;
-  text-align: center;
-}
-
-/* CARDS */
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
-  gap: 20px;
-}
-
-.card {
-  padding: 25px 17px;
-  text-align: center;
-  background: linear-gradient(145deg,#102b52,#101a3c);
-  border: 1px solid #277ac0;
-  border-radius: 16px;
-  transition: .35s;
-  box-shadow: inset 0 0 12px rgba(0,130,255,.08);
-}
-
-.card:hover {
-  transform: translateY(-7px);
-  border-color: #52e4ff;
-  box-shadow: 0 0 12px #087bff, 0 0 25px rgba(0,160,255,.3);
-}
-
-.card .icon {
-  font-size: 37px;
-  margin-bottom: 13px;
-}
-
-.card h3 {
-  color: #62dcff;
-  margin-bottom: 12px;
-}
-
-.card p {
-  color: #bdcce2;
-  font-size: 14px;
-  line-height: 1.7;
-}
-
-.card-link {
-  display: block;
-  color: inherit;
-  text-decoration: none;
-}
-
-/* EXTRA LINKS */
-
-.option-btn {
-  display: inline-block;
-  margin: 7px;
-  padding: 12px 20px;
-  color: #fff;
-  text-decoration: none;
-  border: 1px solid #399fff;
-  border-radius: 10px;
-  background: #10264a;
-  transition: .3s;
-}
-
-.option-btn:hover {
-  background: linear-gradient(90deg,#087bff,#8b35ff);
-  border-color: #65e6ff;
+.search input:focus {
   box-shadow: 0 0 15px #087bff;
 }
-
-/* FOOTER */
-
+main {
+  width: 92%;
+  max-width: 1100px;
+  margin: auto;
+}
+.section-heading {
+  margin: 25px 0 20px;
+  color: #58ddff;
+  font-size: 23px;
+}
+.app-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(125px,1fr));
+  gap: 17px;
+}
+.app {
+  text-decoration: none;
+  color: white;
+  background: linear-gradient(145deg,#142b50,#10182e);
+  border: 1px solid #244f80;
+  border-radius: 19px;
+  min-height: 145px;
+  padding: 20px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  transition: .25s;
+}
+.app:hover {
+  transform: translateY(-6px);
+  border-color: #55ddff;
+  box-shadow: 0 0 18px #087bff;
+}
+.app-icon {
+  width: 62px;
+  height: 62px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+  background: #173c70;
+  box-shadow: 0 0 15px rgba(0,140,255,.25);
+}
+.app h3 {
+  font-size: 14px;
+  text-align: center;
+}
+.youtube .app-icon { background: #a91d2b; }
+.pw .app-icon { background: #4c2b9a; }
+.instagram .app-icon { background: #9a286d; }
+.education .app-icon { background: #176c83; }
+.subject .app-icon { background: #174d78; }
+.info {
+  margin: 35px 0;
+  padding: 25px;
+  text-align: center;
+  background: #101e38;
+  border: 1px solid #245b91;
+  border-radius: 18px;
+}
+.info h2 {
+  color: #55ddff;
+  margin-bottom: 12px;
+}
+.info p {
+  color: #bdcce2;
+  line-height: 1.8;
+}
 footer {
   margin-top: 45px;
-  padding: 35px 15px;
+  padding: 30px 15px;
   text-align: center;
   background: #030918;
   border-top: 1px solid #1679c5;
-}
-
-footer h2 {
-  color: #55d8ff;
-  margin-bottom: 12px;
-  text-shadow: 0 0 12px #087bff;
-}
-
-footer p {
   color: #a9bfdc;
   line-height: 1.9;
 }
-
-/* MOBILE RESPONSIVE */
-
-@media(max-width:700px) {
-
-  nav {
+footer h2 {
+  color: #55ddff;
+  margin-bottom: 10px;
+}
+.no-result {
+  display: none;
+  color: #a9bfdc;
+  text-align: center;
+  padding: 20px;
+}
+@media(max-width:500px) {
+  header {
     justify-content: center;
-    padding: 13px 8px;
-  }
-
-  .brand {
-    width: 100%;
     text-align: center;
   }
-
-  .nav-links {
-    justify-content: center;
-    gap: 6px;
+  .app-grid {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 10px;
   }
-
-  .nav-links a {
-    padding: 8px 10px;
+  .app {
+    min-height: 120px;
+    padding: 13px 5px;
+  }
+  .app-icon {
+    width: 52px;
+    height: 52px;
+    font-size: 27px;
+  }
+  .app h3 {
     font-size: 12px;
   }
-
-  .team-banner {
-    width: 100%;
-    height: auto;
-    max-height: none;
-  }
-
-  .hero {
-    min-height: 320px;
-    padding: 45px 15px;
-  }
-
-  .hero p {
-    font-size: 15px;
-  }
-
-  section {
-    padding: 28px 17px;
-  }
-
-  .section-title {
-    font-size: 25px;
-  }
 }
-
 </style>
 </head>
 
 <body>
 
-<!-- NAVIGATION -->
+<header>
+  <a href="index.html" class="logo">SKPD AMIT</a>
+  <div class="header-label">✨ LEARN • EXPLORE • CREATE</div>
+</header>
 
-<nav>
-  <a class="brand" href="#home">SKPD AMIT</a>
+<div class="hero">
+  <div class="welcome">WELCOME TO MY DIGITAL WORLD</div>
+  <h1>SKPD <span>AMIT KUMAR</span></h1>
+  <p>My Personal Learning & Technology Hub<br>
+  📍 Bikapur, Ayodhya, Uttar Pradesh</p>
 
-  <div class="nav-links">
-    <a href="#home">🏠 Home</a>
-    <a href="#about">👤 About</a>
-    <a href="education.html">🎓 Education</a>
-    <a href="#skills">💻 Skills</a>
-    <a href="#projects">🚀 Projects</a>
-    <a href="#gallery">🖼️ Gallery</a>
-    <a href="#contact">✉️ Contact</a>
+  <div class="search">
+    <input type="search" id="appSearch" placeholder="🔍 Search your options...">
   </div>
-</nav>
-
-<!-- BANNER -->
-
-<img
-  class="team-banner"
-  src="./Neon%20Blue%20Team%20Meeting%20Banner.png"
-  alt="Team Meeting and Teamwork"
->
-
-<!-- HOME -->
-
-<div class="hero" id="home">
-
-  <div class="hero-content">
-
-    <div class="tag">✨ WELCOME TO MY DIGITAL WORLD</div>
-
-    <h1>SKPD <span>AMIT KUMAR</span></h1>
-
-    <p>
-      Student • Technology Learner • Future Developer<br>
-      📍 Bikapur, Ayodhya, Uttar Pradesh
-    </p>
-
-    <a href="education.html" class="main-btn">
-      Explore My Education →
-    </a>
-
-  </div>
-
 </div>
 
-<!-- ABOUT -->
+<main>
 
-<section id="about">
+  <h2 class="section-heading">🌐 My Applications</h2>
+  <div class="app-grid" id="appGrid">
 
-  <h2 class="section-title">👤 ABOUT ME</h2>
-
-  <p>
-    Hello! Welcome to my official website.
-    I am a student and technology learner.
-    I love Physics, Mathematics, Coding,
-    Artificial Intelligence and Technology.
-    My goal is to learn new things and create
-    something useful for the future.
-  </p>
-
-</section>
-
-<!-- EDUCATION -->
-
-<section id="education">
-
-  <h2 class="section-title">🎓 MY EDUCATION</h2>
-
-  <div class="cards">
-
-    <a href="education.html" class="card-link">
-      <div class="card">
-        <div class="icon">📚</div>
-        <h3>Study Materials</h3>
-        <p>Explore my subjects and learning journey.</p>
-      </div>
+    <a class="app youtube" href="https://www.youtube.com/" target="_blank" rel="noopener">
+      <div class="app-icon">▶️</div>
+      <h3>YouTube</h3>
     </a>
 
-    <a href="education.html" class="card-link">
-      <div class="card">
-        <div class="icon">🧪</div>
-        <h3>Science</h3>
-        <p>Physics and Chemistry learning.</p>
-      </div>
+    <a class="app pw" href="https://www.pw.live/" target="_blank" rel="noopener">
+      <div class="app-icon">📚</div>
+      <h3>Physics Wallah</h3>
     </a>
 
-    <a href="education.html" class="card-link">
-      <div class="card">
-        <div class="icon">📐</div>
-        <h3>Mathematics</h3>
-        <p>Maths concepts and problem solving.</p>
-      </div>
+    <a class="app instagram" href="https://www.instagram.com/" target="_blank" rel="noopener">
+      <div class="app-icon">📸</div>
+      <h3>Instagram</h3>
     </a>
 
   </div>
 
-  <p style="margin-top:25px">
-    <a href="education.html" class="main-btn">
-      Open Education Page →
+  <h2 class="section-heading">🎓 Education & Learning</h2>
+  <div class="app-grid">
+
+    <a class="app education" href="education.html">
+      <div class="app-icon">🎓</div>
+      <h3>Education</h3>
     </a>
-  </p>
 
-</section>
-
-<!-- SKILLS -->
-
-<section id="skills">
-
-  <h2 class="section-title">💻 MY SKILLS</h2>
-
-  <div class="cards">
-
-    <div class="card">
-      <div class="icon">🐍</div>
-      <h3>Python</h3>
-      <p>Programming and coding learning.</p>
-    </div>
-
-    <div class="card">
-      <div class="icon">🌐</div>
-      <h3>HTML</h3>
-      <p>Website development and design.</p>
-    </div>
-
-    <div class="card">
-      <div class="icon">🎨</div>
-      <h3>Web Design</h3>
-      <p>Creative and modern web layouts.</p>
-    </div>
-
-    <div class="card">
-      <div class="icon">🤖</div>
-      <h3>Artificial Intelligence</h3>
-      <p>Learning about future technology.</p>
-    </div>
-
-    <div class="card">
-      <div class="icon">📱</div>
-      <h3>App Development</h3>
-      <p>Learning to create mobile apps.</p>
-    </div>
-
-    <div class="card">
-      <div class="icon">🎮</div>
-      <h3>Game Development</h3>
-      <p>Exploring games and interactive design.</p>
-    </div>
-
-  </div>
-
-</section>
-
-<!-- PROJECTS -->
-
-<section id="projects">
-
-  <h2 class="section-title">🚀 MY PROJECTS</h2>
-
-  <div class="cards">
-
-    <div class="card">
-      <div class="icon">🌍</div>
-      <h3>My Website</h3>
-      <p>My personal website project.</p>
-    </div>
-
-    <div class="card">
-      <div class="icon">📱</div>
-      <h3>App Development</h3>
-      <p>Learning to build applications.</p>
-    </div>
-
-    <div class="card">
-      <div class="icon">🧠</div>
-      <h3>AI Projects</h3>
-      <p>Exploring Artificial Intelligence.</p>
-    </div>
-
-    <div class="card">
-      <div class="icon">🎮</div>
-      <h3>Games</h3>
-      <p>Creative game development ideas.</p>
-    </div>
-
-  </div>
-
-</section>
-
-<!-- GALLERY -->
-
-<section id="gallery">
-
-  <h2 class="section-title">🖼️ MY GALLERY</h2>
-
-  <div class="cards">
-
-    <div class="card">
-      <div class="icon">💡</div>
-      <h3>Ideas</h3>
-      <p>New ideas and creative thinking.</p>
-    </div>
-
-    <div class="card">
-      <div class="icon">🌟</div>
-      <h3>Achievements</h3>
-      <p>My learning and achievements.</p>
-    </div>
-
-    <div class="card">
-      <div class="icon">🌐</div>
-      <h3>Technology</h3>
-      <p>Discovering the digital world.</p>
-    </div>
-
-  </div>
-
-</section>
-
-<!-- QUICK OPTIONS -->
-
-<section id="more">
-
-  <h2 class="section-title">✨ QUICK OPTIONS</h2>
-
-  <div style="text-align:center">
-
-    <a href="#home" class="option-btn">🏠 Home</a>
-    <a href="#about" class="option-btn">👤 About</a>
-    <a href="education.html" class="option-btn">🎓 Education</a>
-    <a href="#skills" class="option-btn">💻 Skills</a>
-    <a href="#projects" class="option-btn">🚀 Projects</a>
-    <a href="#gallery" class="option-btn">🖼️ Gallery</a>
-    <a href="#contact" class="option-btn">✉️ Contact</a>
-
-  </div>
-
-</section>
-
-<!-- CONTACT -->
-
-<section id="contact">
-
-  <h2 class="section-title">✉️ CONTACT</h2>
-
-  <p>
-    Thank you for visiting my website!<br>
-    Welcome to my learning and technology journey.
-  </p>
-
-  <p style="margin-top:20px">
-    <a href="#home" class="main-btn">
-      Back To Home ↑
+    <a class="app subject" href="physics.html">
+      <div class="app-icon">⚛️</div>
+      <h3>Physics</h3>
     </a>
-  </p>
 
-</section>
+    <a class="app subject" href="chemistry.html">
+      <div class="app-icon">🧪</div>
+      <h3>Chemistry</h3>
+    </a>
 
-<!-- FOOTER -->
+    <a class="app subject" href="maths.html">
+      <div class="app-icon">📐</div>
+      <h3>Mathematics</h3>
+    </a>
+
+    <a class="app subject" href="hindi.html">
+      <div class="app-icon">अ</div>
+      <h3>Hindi</h3>
+    </a>
+
+    <a class="app subject" href="english.html">
+      <div class="app-icon">🔤</div>
+      <h3>English</h3>
+    </a>
+
+  </div>
+
+  <h2 class="section-heading">🚀 My World</h2>
+  <div class="app-grid">
+
+    <a class="app" href="about.html">
+      <div class="app-icon">👤</div>
+      <h3>About Me</h3>
+    </a>
+
+    <a class="app" href="skills.html">
+      <div class="app-icon">💻</div>
+      <h3>Skills</h3>
+    </a>
+
+    <a class="app" href="projects.html">
+      <div class="app-icon">🚀</div>
+      <h3>Projects</h3>
+    </a>
+
+    <a class="app" href="gallery.html">
+      <div class="app-icon">🖼️</div>
+      <h3>Gallery</h3>
+    </a>
+
+    <a class="app" href="contact.html">
+      <div class="app-icon">✉️</div>
+      <h3>Contact</h3>
+    </a>
+
+  </div>
+
+  <div class="no-result" id="noResult">No option found.</div>
+
+  <div class="info">
+    <h2>SKPD AMIT KUMAR</h2>
+    <p>Student • Technology Learner • Future Developer</p>
+    <p>Learn New Things. Explore New Ideas. Create Something Great.</p>
+  </div>
+
+</main>
 
 <footer>
-
   <h2>SKPD AMIT KUMAR</h2>
-
-  <p>
-    LEARN • EXPLORE • CREATE<br>
-    Bikapur, Ayodhya, Uttar Pradesh
-  </p>
-
-  <p>© 2026 SKPD AMIT KUMAR</p>
-
+  LEARN • EXPLORE • CREATE<br>
+  Bikapur, Ayodhya, Uttar Pradesh<br>
+  © 2026 SKPD AMIT KUMAR
 </footer>
 
 <script>
+const search = document.getElementById("appSearch");
+const apps = document.querySelectorAll(".app");
+const noResult = document.getElementById("noResult");
+
+search.addEventListener("input", function() {
+  let found = 0;
+  const value = this.value.toLowerCase();
+
+  apps.forEach(function(app) {
+    const match = app.innerText.toLowerCase().includes(value);
+    app.style.display = match ? "flex" : "none";
+    if (match) found++;
+  });
+
+  noResult.style.display = found ? "none" : "block";
+});
+
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function() {
-    navigator.serviceWorker.register("./sw.js")
-      .catch(function(error) {
-        console.log("Service Worker error:", error);
-      });
+    navigator.serviceWorker.register("./sw.js").catch(function(error) {
+      console.log("Service Worker error:", error);
+    });
   });
 }
 </script>
